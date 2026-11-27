@@ -277,3 +277,5 @@ site-original\img\p-souvenirs.gif  ->  site-novo-v8\img\home\icone-souvenirs.png
 site-original\img\p-studiostore.gif  ->  site-novo-v8\img\home\icone-studiostore.png
 Sons das Frases do Filme, copiados sem mudança.
 site-original\dld\*.wav  ->  site-novo-v8\audio\*.wav
+
+Fundos em mosaico (bg_stars, bg-jamcentral, bg-lineup, bg-behind, bg-junior): desfocados (desfoque gaussiano, sem emenda no mosaico) para o fundo nao competir com o conteudo da pagina. Os originais de 1996 continuam no historico do Git, antes do commit 00a.

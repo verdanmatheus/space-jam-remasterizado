@@ -174,16 +174,36 @@ const RODADAS = [
 const match = {
   numero: document.getElementById('match-numero'),
   total: document.getElementById('match-total'),
+  trilha: document.getElementById('match-trilha'),
   nerdluck: document.getElementById('match-nerdluck'),
   opcoes: document.getElementById('match-opcoes'),
   feedback: document.getElementById('match-feedback'),
   proximo: document.getElementById('match-proximo'),
-  atual: 0
+  atual: 0,
+  resolvida: false   // vira true quando a pessoa acerta a rodada atual
 };
+
+// Trilha de progresso: uma bola por rodada, criada a partir de RODADAS
+// (assim o número de rodadas existe num lugar só).
+function criarTrilha() {
+  RODADAS.forEach(function () {
+    match.trilha.appendChild(document.createElement('li'));
+  });
+}
+
+// Bola cheia = rodada acertada; bola quicando = rodada atual; bola apagada = ainda não jogou.
+function atualizarTrilha() {
+  Array.from(match.trilha.children).forEach(function (bola, indice) {
+    const feita = indice < match.atual || (indice === match.atual && match.resolvida);
+    bola.classList.toggle('feita', feita);
+    bola.classList.toggle('atual', !feita && indice === match.atual);
+  });
+}
 
 function mostrarRodada() {
   const rodada = RODADAS[match.atual];
 
+  match.resolvida = false;
   match.numero.textContent = match.atual + 1;
   match.total.textContent = RODADAS.length;
   match.nerdluck.src = PASTA_MATCH + rodada.nerdluck;
@@ -191,30 +211,51 @@ function mostrarRodada() {
   match.feedback.innerHTML = '';
   match.proximo.classList.add('d-none');
   match.opcoes.classList.remove('d-none');
+
+  // Toda rodada começa limpa: o verde do acerto e o vermelho dos erros da rodada anterior saem
+  match.opcoes.querySelectorAll('.acertou, .errou').forEach(function (botao) {
+    botao.classList.remove('acertou', 'errou');
+    botao.removeAttribute('aria-disabled');
+  });
+
+  atualizarTrilha();
+
+  // Reinicia a animação de entrada do Nerdluck (tira a classe, força o navegador a notar, põe de volta)
+  match.nerdluck.classList.remove('entrando');
+  void match.nerdluck.offsetWidth;
+  match.nerdluck.classList.add('entrando');
 }
 
 function escolherMonstar(botaoEscolhido) {
+  // Depois de acertar, ou num Monstar que já errou nesta rodada, o clique não faz nada
+  if (match.resolvida || botaoEscolhido.getAttribute('aria-disabled') === 'true') {
+    return;
+  }
+
   const nome = botaoEscolhido.dataset.monstar;
   const rodada = RODADAS[match.atual];
-  match.opcoes.querySelectorAll('.acertou, .errou').forEach(function (botao) {
-    botao.classList.remove('acertou', 'errou');
-  });
 
   if (nome === rodada.correta) {
+    match.resolvida = true;
     botaoEscolhido.classList.add('acertou');
     match.opcoes.classList.add('d-none');
+
+    const ultima = match.atual === RODADAS.length - 1;
     match.feedback.innerHTML =
       '<img src="' + PASTA_MATCH + 'g-right.png" alt="Certo!" width="158" height="44"><br>' +
       '<img src="' + PASTA_MATCH + rodada.animacao + '" alt="Animação do Nerdluck virando o Monstar ' +
       nome.toUpperCase() + '" class="mt-2">' +
-      '<p class="mt-2 mb-0">Isso! Este Nerdluck vira o Monstar <strong>' + nome.toUpperCase() + '</strong>.</p>';
+      '<p class="mt-2 mb-0">Isso! Este Nerdluck vira o Monstar <strong>' + nome.toUpperCase() + '</strong>.' +
+      (ultima ? ' Você descobriu os ' + RODADAS.length + ' Monstars!' : '') + '</p>';
 
-    const ultima = match.atual === RODADAS.length - 1;
+    atualizarTrilha();
     match.proximo.textContent = ultima ? 'Jogar de novo' : 'Próximo Nerdluck';
     match.proximo.classList.remove('d-none');
     match.proximo.focus();
   } else {
+    // aria-disabled (e não disabled) para o botão continuar na ordem do teclado
     botaoEscolhido.classList.add('errou');
+    botaoEscolhido.setAttribute('aria-disabled', 'true');
     match.feedback.innerHTML =
       '<img src="' + PASTA_MATCH + 'g-wrong.png" alt="Errado!" width="136" height="34">' +
       '<p class="mt-2 mb-0">Não é o ' + nome.toUpperCase() + '. Tente de novo!</p>';
@@ -231,7 +272,9 @@ if (match.nerdluck) {
   match.proximo.addEventListener('click', function () {
     match.atual = (match.atual + 1) % RODADAS.length;  // depois do último, volta ao primeiro
     mostrarRodada();
+    match.opcoes.querySelector('[data-monstar]').focus();   // o teclado continua de onde parou
   });
 
+  criarTrilha();
   mostrarRodada();
 }
