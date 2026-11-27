@@ -8,6 +8,7 @@
    5. Faixas com rolagem lateral (botões ‹ ›)
    6. "Ler a história" (Looney Tunes Bios)
    7. Frases do Filme (sons da Trilha Sonora)
+   8. Títulos animados (letras que piscam em onda)
    ========================================================================== */
 
 
@@ -190,3 +191,53 @@ if (player) {
 
   player.addEventListener('ended', pararSom);
 }
+
+
+/* 8. TÍTULOS ANIMADOS
+   Cada título com a classe "titulo-animado" é separado em palavras e letras. Quando o
+   título aparece na tela, ganha a classe "animando" e o CSS faz as letras piscarem em
+   onda uma vez. Sem JavaScript, o título aparece como texto normal, já colorido. */
+const observadorDeTitulos = 'IntersectionObserver' in window
+  ? new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('animando');
+          observadorDeTitulos.unobserve(entrada.target);   // anima só uma vez
+        }
+      });
+    }, { threshold: 0.6 })
+  : null;
+
+document.querySelectorAll('.titulo-animado').forEach(function (titulo) {
+  const texto = titulo.textContent.trim();
+  let numeroDaLetra = 0;
+
+  // O leitor de tela lê o título inteiro, e não letra por letra
+  titulo.setAttribute('aria-label', texto);
+  titulo.textContent = '';
+
+  texto.split(' ').forEach(function (palavra, posicao) {
+    if (posicao > 0) {
+      titulo.appendChild(document.createTextNode(' '));
+    }
+    const caixa = document.createElement('span');
+    caixa.className = 'palavra';
+    caixa.setAttribute('aria-hidden', 'true');
+
+    Array.from(palavra).forEach(function (letra) {
+      const caixaDaLetra = document.createElement('span');
+      caixaDaLetra.className = 'letra';
+      caixaDaLetra.style.setProperty('--i', numeroDaLetra);
+      caixaDaLetra.textContent = letra;
+      caixa.appendChild(caixaDaLetra);
+      numeroDaLetra += 1;
+    });
+    titulo.appendChild(caixa);
+  });
+
+  if (observadorDeTitulos) {
+    observadorDeTitulos.observe(titulo);
+  } else {
+    titulo.classList.add('animando');   // navegador antigo: anima logo
+  }
+});

@@ -279,3 +279,5 @@ Sons das Frases do Filme, copiados sem mudança.
 site-original\dld\*.wav  ->  site-novo-v8\audio\*.wav
 
 Fundos em mosaico (bg_stars, bg-jamcentral, bg-lineup, bg-behind, bg-junior): desfocados (desfoque gaussiano, sem emenda no mosaico) para o fundo nao competir com o conteudo da pagina. Os originais de 1996 continuam no historico do Git, antes do commit 00a.
+
+Os GIFs de titulo de secao (b-*.gif e g-match.png) foram removidos: os titulos agora sao texto animado (classe titulo-animado), com as cores de cada GIF. Os arquivos continuam no historico do Git, antes do commit 00b.

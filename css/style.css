@@ -28,14 +28,16 @@
 
 /* ==========================================================================
    0. FONTES (Google Fonts)
-   Nunito nos textos; Fredoka nos títulos, menu e botões.
+   Nunito nos textos; Fredoka nos títulos, menu e botões; Luckiest Guy só nos
+   títulos de seção animados (.titulo-animado).
    Para trocar: mude o link abaixo e os nomes em --fonte-texto e --fonte-titulo.
    ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,700;1,400&family=Luckiest+Guy&display=swap");
 
 :root {
   --fonte-texto: "Nunito", "Segoe UI", Arial, sans-serif;
   --fonte-titulo: "Fredoka", "Nunito", "Segoe UI", sans-serif;
+  --fonte-destaque: "Luckiest Guy", "Fredoka", "Segoe UI", sans-serif;
 }
 
 
@@ -67,7 +69,6 @@
   --texto-etiqueta: 0.75rem;             /* etiquetas em MAIÚSCULAS ("SITE DE 1996", títulos do rodapé) */
   --texto-mini: 0.65rem;                 /* etiqueta discreta, que não é link (topo dos drop-downs) */
   --largura-leitura: 820px;              /* largura máxima de texto corrido e das caixas dos jogos */
-  --altura-titulo-imagem: 72px;          /* altura máxima dos títulos animados (GIFs) */
   --altura-menu: 73px;                   /* altura do menu (a capa começa por baixo dele) */
 }
 
@@ -650,15 +651,95 @@ img {
   border-top: 2px solid var(--cor-borda);
 }
 
-/* Títulos em imagem (GIFs animados do original), com altura máxima */
+/* Títulos de seção: letras que piscam em onda, uma depois da outra (o script.js separa as
+   letras). Refazem os GIFs do site de 1996: letra cheia, contorno vazio, letra cheia com
+   sombra colorida. A onda passa uma vez quando o título aparece na tela e o título fica
+   parado, legível. As cores de cada tema vêm dos GIFs originais, ajustadas para contraste. */
 .titulo-secao {
   text-align: center;
   margin-bottom: 1.5rem;
 }
 
-.titulo-secao img {
-  max-height: var(--altura-titulo-imagem);
-  object-fit: contain;                   /* se passar da altura, diminui sem distorcer */
+.titulo-animado {
+  --cor-letra: var(--ouro);        /* preenchimento da letra */
+  --cor-contorno: #5a2d00;         /* contorno */
+  --cor-sombra: #00cccc;           /* sombra colorida */
+  --cor-vazado: var(--cor-letra);  /* contorno do momento em que a letra fica vazia */
+  font-family: var(--fonte-destaque);
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--cor-letra);
+  -webkit-text-stroke: 1.5px var(--cor-contorno);
+  paint-order: stroke fill;        /* o contorno fica por fora e não come a letra */
+  text-shadow: 3px 3px 0 var(--cor-sombra);
+}
+
+/* Cores de cada seção: letra · contorno · sombra */
+.tema-behind .titulo-animado {
+  --cor-letra: #ff3355;            /* vermelho mais claro que o do GIF: lê bem no azul-marinho */
+  --cor-contorno: #ffcc33;
+  --cor-sombra: #4d0016;           /* sombra escura: vermelho com sombra azul "vibrava" */
+  --cor-vazado: var(--cor-contorno);
+}
+
+.tema-lineup .titulo-animado {
+  --cor-letra: #ffff00;
+  --cor-contorno: #660066;
+  --cor-sombra: #00cccc;
+}
+
+.tema-jamcentral .titulo-animado {
+  --cor-letra: #ff9900;
+  --cor-contorno: #3300cc;
+  --cor-sombra: #00aa00;
+}
+
+.tema-tunes .titulo-animado {
+  --cor-letra: #ffcc33;
+  --cor-contorno: #000066;
+  --cor-sombra: #ff3355;           /* o anel vermelho do planeta da Trilha */
+}
+
+.tema-junior .titulo-animado {
+  --cor-letra: #ff9a3c;            /* laranja de bola de basquete */
+  --cor-contorno: #4a1d00;
+  --cor-sombra: #ffd43b;
+}
+
+/* Com JavaScript, cada palavra e cada letra viram caixas: a palavra não quebra no meio
+   e cada letra começa a piscar um pouco depois da anterior (--i é o número da letra) */
+.titulo-animado .palavra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.titulo-animado .letra {
+  display: inline-block;
+}
+
+/* A classe "animando" entra quando o título aparece na tela (script.js): a onda passa uma vez */
+.titulo-animado.animando .letra {
+  animation: letra-pisca 2.4s ease-in-out both;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+
+/* Começa e termina igual ao título parado: letra cheia, com a sombra */
+@keyframes letra-pisca {
+  0%, 100% { color: var(--cor-letra); -webkit-text-stroke: 1.5px var(--cor-contorno); text-shadow: 3px 3px 0 var(--cor-sombra); transform: none; }
+  25%      { color: var(--cor-letra); -webkit-text-stroke: 1.5px var(--cor-contorno); text-shadow: none; transform: none; }
+  /* só o contorno, numa cor que aparece no fundo, para o título nunca sumir */
+  45%, 55% { color: transparent; -webkit-text-stroke: 2px var(--cor-vazado); text-shadow: none; transform: none; }
+  75%      { color: var(--cor-letra); -webkit-text-stroke: 1.5px var(--cor-contorno); text-shadow: none; transform: none; }
+  /* volta a sombra, com um pulinho */
+  88%      { color: var(--cor-letra); -webkit-text-stroke: 1.5px var(--cor-contorno); text-shadow: 3px 3px 0 var(--cor-sombra); transform: translate(-1px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo-animado.animando .letra {
+    animation: none;
+  }
 }
 
 /* Título em texto (onde o original não tinha título em imagem) */
