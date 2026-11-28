@@ -100,7 +100,7 @@
   --capa: url("../img/filme/capa.jpg");                /* imagem da capa (seção 4) */
   --cor-link: #edb2fc;
   --cor-destaque: #edb2fc;
-  --cor-card: rgba(40, 0, 70, 0.72);
+  --cor-card: rgba(40, 0, 70, 0.6);
 }
 
 /* The Lineup: vermelho com Monstars, detalhes dourados */
@@ -109,7 +109,7 @@
   --fundo-imagem: url("../img/elenco/bg-lineup.png");
   --fundo-tamanho: 326px 298px;
   --capa: url("../img/elenco/capa.jpg");
-  --cor-card: rgba(60, 0, 0, 0.8);
+  --cor-card: rgba(22, 6, 8, 0.6);   /* vidro quase preto: sobre o vermelho, vermelho-escuro sumia */
 }
 
 /* Behind the Jam: azul-marinho, detalhes azul-claro */
@@ -120,7 +120,7 @@
   --capa: url("../img/bastidores/capa.jpg");
   --cor-link: #90ccf2;
   --cor-destaque: #90ccf2;
-  --cor-card: rgba(0, 5, 50, 0.75);
+  --cor-card: rgba(0, 5, 50, 0.6);
 }
 
 /* Lunar Tunes: azul (não tinha imagem de fundo), detalhes dourados */
@@ -128,21 +128,17 @@
   --cor-fundo: #000077;
   --fundo-imagem: none;
   --capa: url("../img/trilha/capa.jpg");
-  --cor-card: rgba(0, 0, 40, 0.6);
+  --cor-card: rgba(0, 0, 40, 0.5);
 }
 
-/* Junior Jam: verde com estrelas, único tema claro: texto escuro e
-   detalhes roxos sobre caixas brancas */
+/* Junior Jam: verde com estrelas, detalhes laranja de bola de basquete sobre vidro escuro */
 .tema-junior {
   --cor-fundo: #ffff00;
   --fundo-imagem: url("../img/jogos/bg-junior.png");
   --fundo-tamanho: 216px 216px;
   --capa: url("../img/jogos/capa.jpg");
-  --cor-texto: #1c1830;
-  --cor-link: #a30aab;
-  --cor-link-hover: #6b0671;
-  --cor-destaque: #a30aab;
-  --cor-card: rgba(255, 255, 255, 0.92);
+  --cor-destaque: #ff9a3c;
+  --cor-card: rgba(30, 14, 6, 0.58);
 }
 
 /* Camada escura por cima das estampas, para não brigarem com o conteúdo
@@ -171,7 +167,7 @@ body {
   font-family: var(--fonte-texto);
   font-size: var(--texto-corpo);
   line-height: 1.65;
-  --cor-borda: color-mix(in srgb, var(--cor-destaque) 50%, transparent);   /* destaque meio transparente */
+  --cor-borda: rgba(255, 255, 255, 0.16);   /* bordas finas e neutras (vidro); a cor do tema fica para os destaques */
   /* cores e fontes para os componentes do Bootstrap */
   --bs-body-color: var(--cor-texto);
   --bs-body-font-family: var(--fonte-texto);
@@ -759,15 +755,14 @@ img {
   letter-spacing: 0.3em;
 }
 
-/* Introdução de cada seção, num painel translúcido sobre a estampa */
+/* Introdução de cada seção: texto limpo logo abaixo do título, sem caixa */
 .intro {
   font-size: var(--texto-intro);
-  max-width: var(--largura-leitura);
+  max-width: 62ch;
   margin: 0 auto 2rem;
-  padding: 1rem 1.5rem;
-  border-radius: 14px;
-  background: var(--cor-card);
   text-align: center;
+  color: color-mix(in srgb, var(--cor-texto) 90%, transparent);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
 /* Caixa de texto corrido, centralizada */
@@ -863,6 +858,25 @@ img {
   --bs-card-spacer-y: 1.1rem;
   --bs-card-spacer-x: 1.25rem;
   height: 100%;
+}
+
+/* Vidro fosco: cards e caixas de texto deixam a estampa de fundo passar por trás, bem
+   desfocada. A cor do vidro é o --cor-card de cada tema. */
+.caixa-texto,
+.card-sj,
+.frase,
+.video-bastidor {
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Pílulas (atalhos, abas e "voltar") também são de vidro, com desfoque menor */
+.subnav a,
+.nav-pills-sj .nav-link,
+.migalhas a {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 /* Mesmo tamanho para todo título de card, seja h3, h4 ou h5 no HTML */
@@ -1106,15 +1120,7 @@ img {
   padding-inline: 1.25rem;
 }
 
-.tema-junior .btn-sj {
-  --bs-btn-color: #fff;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #6b0671;
-  --bs-btn-hover-border-color: #6b0671;
-}
-
-.btn-sj.btn-sm,
-.tema-junior .btn-sj.btn-sm {
+.btn-sj.btn-sm {
   --bs-btn-color: var(--cor-destaque);
   --bs-btn-bg: var(--cor-card);
   --bs-btn-border-color: var(--cor-borda);
@@ -1496,7 +1502,7 @@ img {
   font-size: var(--texto-intro);
   font-family: var(--fonte-texto);
   background: #fff;
-  color: var(--cor-texto);
+  color: #1c1830;
   border: 1px solid var(--cor-borda);
   border-radius: 12px;
   padding: 0.55rem 0.9rem;
@@ -1504,7 +1510,7 @@ img {
 
 .opcao-quiz:hover:not(:disabled) {
   background: color-mix(in srgb, var(--cor-destaque) 8%, #fff);
-  color: var(--cor-texto);
+  color: #1c1830;
   border-color: var(--cor-destaque);
 }
 
@@ -1752,10 +1758,21 @@ img {
 }
 
 .desenho-colorir .botao-imprimir {
+  --bs-btn-bg: #3a1a05;                  /* sólido: o desenho é branco, o vidro escuro ficaria sujo */
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #3a1a05;
+  --bs-btn-hover-bg: var(--cor-destaque);
+  --bs-btn-hover-color: #2a1200;
+  --bs-btn-hover-border-color: var(--cor-destaque);
   position: absolute;
   right: 0.5rem;
   bottom: 0.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* O botão tem o seu espaço embaixo do desenho, sem cobrir o traço */
+.desenho-colorir .foto.desenho img {
+  padding-bottom: 2.75rem;
 }
 
 /* Álbum de polaroides ("Coisas Legais para Ver"). Cada foto fica um pouco
