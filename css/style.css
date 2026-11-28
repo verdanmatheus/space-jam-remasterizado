@@ -70,6 +70,9 @@
   --texto-mini: 0.65rem;                 /* etiqueta discreta, que não é link (topo dos drop-downs) */
   --largura-leitura: 820px;              /* largura máxima de texto corrido e das caixas dos jogos */
   --altura-menu: 73px;                   /* altura do menu (a capa começa por baixo dele) */
+  --raio-pequeno: 8px;                   /* cantos de fotos e miniaturas */
+  --raio: 14px;                          /* cantos de cards, caixas, campos e opções */
+  --raio-grande: 28px;                   /* canto do conteúdo que sobe por cima da capa */
 }
 
 /* Céu estrelado (home, rodapé e janelas). O degradê na frente escurece as
@@ -123,10 +126,11 @@
   --cor-card: rgba(0, 5, 50, 0.6);
 }
 
-/* Lunar Tunes: azul (não tinha imagem de fundo), detalhes dourados */
+/* Lunar Tunes: céu estrelado azul (o original não tinha estampa), detalhes dourados */
 .tema-tunes {
   --cor-fundo: #000077;
-  --fundo-imagem: none;
+  --fundo-imagem: var(--estrelas);
+  --fundo-tamanho: var(--estrelas-tamanho);
   --capa: url("../img/trilha/capa.jpg");
   --cor-card: rgba(0, 0, 40, 0.5);
 }
@@ -151,7 +155,12 @@
 }
 
 .tema-junior {
-  --fundo-escuro: rgba(0, 0, 0, 0.55);
+  --fundo-escuro: rgba(0, 0, 0, 0.78);   /* o verde vivo de 1996 ficava forte demais: filtro escuro */
+}
+
+/* Na Lunar Tunes a camada é azul: o céu estrelado fica azul-marinho */
+.tema-tunes {
+  --fundo-escuro: rgba(0, 0, 110, 0.55);
 }
 
 
@@ -191,6 +200,27 @@ a {
 a:hover,
 a:focus {
   color: var(--cor-link-hover);
+}
+
+/* Foco do teclado: o mesmo anel dourado em links, botões, abas e caixas de marcar.
+   (O Bootstrap usava um brilho azul, fora da paleta, e os botões do site ficavam sem foco visível.) */
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.form-check-input:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-check-input:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: none;
 }
 
 /* Ao clicar num link com #, o título não fica escondido atrás do menu */
@@ -237,18 +267,28 @@ img {
   text-shadow: 0 1px 3px #000;
 }
 
-/* Mouse em cima, drop-down aberto e página atual: dourado */
+/* Mouse em cima e drop-down aberto: branco. Página atual: dourado (no computador, com um
+   traço embaixo), para as duas coisas não se confundirem */
 .navbar-sj .nav-link:hover,
 .navbar-sj .nav-link:focus,
-.navbar-sj .nav-link.active,
 .navbar-sj .nav-link.show {
+  color: #fff;
+}
+
+.navbar-sj .nav-link.active {
   color: var(--ouro);
+}
+
+@media (min-width: 992px) {
+  .navbar-sj .nav-link.active {
+    box-shadow: inset 0 -2px 0 var(--ouro);
+  }
 }
 
 .navbar-sj .dropdown-menu {
   --bs-dropdown-bg: #0b0a12;
   --bs-dropdown-border-color: var(--linha);
-  --bs-dropdown-border-radius: 12px;
+  --bs-dropdown-border-radius: var(--raio);
   --bs-dropdown-link-color: var(--claro);
   --bs-dropdown-link-hover-color: var(--ouro);
   --bs-dropdown-link-hover-bg: rgba(255, 201, 51, 0.12);
@@ -287,7 +327,7 @@ img {
   z-index: 0;
   display: flex;
   align-items: center;
-  min-height: 80vh;
+  min-height: 62vh;                      /* mostra a cena e deixa ver o começo do conteúdo */
   margin-top: calc(-1 * var(--altura-menu));   /* começa por baixo do menu de vidro */
   padding: calc(var(--altura-menu) + 2rem) 0 6rem;   /* 6rem: parte que o conteúdo cobre */
   background-color: #000;
@@ -366,7 +406,7 @@ img {
   position: relative;
   z-index: 1;
   margin-top: -3rem;
-  border-radius: 28px 28px 0 0;
+  border-radius: var(--raio-grande) var(--raio-grande) 0 0;
   background-color: var(--cor-fundo);
   background-image: linear-gradient(var(--fundo-escuro), var(--fundo-escuro)), var(--fundo-imagem);
   background-size: var(--fundo-tamanho);
@@ -515,9 +555,8 @@ img {
   color: var(--ouro);
 }
 
-/* Faixa "Do site de 1996": os planetas que levam para fora do site, pequenos
-   e discretos, abaixo da órbita */
-.arquivo-1996 {
+/* Link externo para a loja, pequeno e discreto, abaixo da órbita */
+.link-loja {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -533,15 +572,7 @@ img {
   font-size: var(--texto-pequeno);
 }
 
-.arquivo-titulo {
-  font-size: var(--texto-etiqueta);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-
-.arquivo-1996 a {
+.link-loja a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -549,12 +580,12 @@ img {
   text-decoration: none;
 }
 
-.arquivo-1996 a:hover,
-.arquivo-1996 a:focus {
+.link-loja a:hover,
+.link-loja a:focus {
   color: var(--ouro);
 }
 
-.arquivo-1996 img {
+.link-loja img {
   height: 26px;
   width: auto;
 }
@@ -581,8 +612,8 @@ img {
 .destaque {
   --bs-card-bg: rgba(255, 255, 255, 0.05);
   --bs-card-border-color: rgba(255, 255, 255, 0.14);
-  --bs-card-border-radius: 14px;
-  --bs-card-inner-border-radius: 13px;
+  --bs-card-border-radius: var(--raio);
+  --bs-card-inner-border-radius: calc(var(--raio) - 1px);
   height: 100%;
   overflow: hidden;
   text-align: left;
@@ -771,7 +802,7 @@ img {
   margin-inline: auto;
   background: var(--cor-card);
   border: 1px solid var(--cor-borda);
-  border-radius: 14px;
+  border-radius: var(--raio);
   padding: 1.5rem 1.75rem;
 }
 
@@ -800,7 +831,7 @@ img {
   width: 160px;
   margin: 0.25rem auto 1rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 8px;
+  border-radius: var(--raio-pequeno);
 }
 
 .img-texto.retrato {
@@ -851,8 +882,8 @@ img {
   --bs-card-color: var(--cor-texto);
   --bs-card-border-color: var(--cor-borda);
   --bs-card-border-width: 1px;
-  --bs-card-border-radius: 14px;
-  --bs-card-inner-border-radius: 13px;
+  --bs-card-border-radius: var(--raio);
+  --bs-card-inner-border-radius: calc(var(--raio) - 1px);
   --bs-card-title-color: var(--cor-destaque);
   --bs-card-cap-bg: transparent;
   --bs-card-spacer-y: 1.1rem;
@@ -919,7 +950,7 @@ img {
 .faixa-trilho:focus-visible {
   outline: 2px solid var(--cor-destaque);
   outline-offset: 4px;
-  border-radius: 14px;
+  border-radius: var(--raio);
 }
 
 .faixa-item {
@@ -1198,7 +1229,7 @@ img {
   height: 100%;
   padding: 0.8rem 1rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 14px;
+  border-radius: var(--raio);
   background: var(--cor-card);
 }
 
@@ -1257,7 +1288,7 @@ img {
 /* Vídeos antigos em QuickTime (Bastidores): miniatura e aviso de download */
 .video-antigo img {
   border: 1px solid var(--cor-borda);
-  border-radius: 6px;
+  border-radius: var(--raio-pequeno);
 }
 
 .tamanho-arquivo {
@@ -1288,7 +1319,7 @@ img {
   height: 100%;
   padding: 1rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 12px;
+  border-radius: var(--raio);
   background: color-mix(in srgb, var(--cor-card) 65%, transparent);
 }
 
@@ -1316,7 +1347,7 @@ img {
   gap: 0.65rem;
   padding: 0.75rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 14px;
+  border-radius: var(--raio);
   background: var(--cor-card);
   color: var(--cor-texto);
   text-decoration: none;
@@ -1359,13 +1390,13 @@ img {
 .tema-behind .passos li {
   padding: 0.8rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 14px;
+  border-radius: var(--raio);
   background: var(--cor-card);
 }
 
 .tema-behind .passos .foto.desenho img {
   aspect-ratio: 4 / 3;
-  border-radius: 8px;
+  border-radius: var(--raio-pequeno);
 }
 
 
@@ -1377,7 +1408,7 @@ img {
 .foto {
   display: block;
   border: 1px solid var(--cor-borda);
-  border-radius: 8px;
+  border-radius: var(--raio-pequeno);
   overflow: hidden;
   background: #000;
   transition: border-color 0.2s;
@@ -1419,7 +1450,7 @@ img {
   background-image: var(--estrelas);
   background-size: var(--estrelas-tamanho);
   border: 1px solid var(--linha);
-  border-radius: 14px;
+  border-radius: var(--raio);
   color: var(--claro);
 }
 
@@ -1445,7 +1476,7 @@ img {
   width: 200px;
   height: auto;
   margin: 0 1.25rem 0.75rem 0;
-  border-radius: 8px;
+  border-radius: var(--raio-pequeno);
 }
 
 .historia-corpo .card-subtitle {
@@ -1504,7 +1535,7 @@ img {
   background: #fff;
   color: #1c1830;
   border: 1px solid var(--cor-borda);
-  border-radius: 12px;
+  border-radius: var(--raio);
   padding: 0.55rem 0.9rem;
 }
 
@@ -1605,7 +1636,7 @@ img {
 .monstar-desafio {
   padding: 1.1rem;
   border: 1px solid rgba(240, 122, 28, 0.18);
-  border-radius: 18px;
+  border-radius: var(--raio);
   background: linear-gradient(135deg, #fff, #fff3e3);
 }
 
@@ -1625,7 +1656,7 @@ img {
   max-height: 190px;
   padding: 0.7rem;
   border: 3px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--raio);
   background:
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(145deg, #f7c948, #f07a1c) border-box;
@@ -1658,7 +1689,7 @@ img {
   gap: 0.35rem;
   padding: 0.65rem 0.5rem 0.55rem;
   border: 2px solid rgba(240, 122, 28, 0.16);
-  border-radius: 16px;
+  border-radius: var(--raio);
   background: linear-gradient(150deg, #fff, #ffeedb);
   box-shadow: 0 7px 16px rgba(60, 25, 5, 0.12);
   color: #3a1a05;

@@ -52,21 +52,18 @@ if (botaoTopo) {
 
 
 /* 3. IMPRIMIR DESENHO
-   Links com data-imprimir abrem o desenho numa aba nova e chamam a
-   impressão. Sem JavaScript, só abrem a imagem. */
+   Links com data-imprimir abrem o desenho numa aba nova e chamam a impressão quando ele
+   termina de carregar. Se o navegador bloquear a aba nova, o link abre a imagem normalmente. */
 document.querySelectorAll('[data-imprimir]').forEach(function (link) {
   link.addEventListener('click', function (evento) {
-    evento.preventDefault();
-    const aba = window.open('', '_blank');
+    const aba = window.open(link.href, '_blank');
     if (!aba) {
-      window.open(link.href, '_blank');  // navegador bloqueou: só abre a imagem
-      return;
+      return;   // aba bloqueada: o próprio link abre a imagem
     }
-    aba.document.write(
-      '<title>Space Jam - Livro de Colorir</title>' +
-      '<img src="' + link.href + '" style="max-width:100%" onload="window.print()">'
-    );
-    aba.document.close();
+    evento.preventDefault();
+    aba.addEventListener('load', function () {
+      aba.print();
+    });
   });
 });
 
