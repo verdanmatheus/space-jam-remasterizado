@@ -1,106 +1,16 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunar Tunes | Space Jam</title>
-  <meta name="description" content="Lunar Tunes: a trilha sonora de Space Jam (1996).">
-  <link rel="icon" href="img/comum/littlelogo.png">
-  <!-- Bootstrap 5 (CSS), salvo no projeto: funciona sem internet -->
-  <link href="css/bootstrap.min.css" rel="stylesheet">
-  <!-- Estilo do site: vem depois do Bootstrap para poder sobrescrever -->
-  <link href="css/style.css" rel="stylesheet">
-</head>
+{% block titulo %}Lunar Tunes | Space Jam{% endblock %}
+{% block descricao %}Lunar Tunes: a trilha sonora de Space Jam (1996).{% endblock %}
+{% block tema %}tema-tunes{% endblock %}
 
-<!-- Tema do Lunar Tunes (cores no css/style.css, seção 1) -->
-<body class="tema-tunes">
-
-  <!-- ==================== MENU (igual em todas as páginas) ====================
-       Se mudar o menu, mude em TODAS as páginas . -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-sj sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">
-        <img src="img/comum/littlelogo.png" alt="Space Jam: voltar ao início" width="70" height="60">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
-        aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu-principal">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">O Filme</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Jam Central</h6></li>
-              <li><a class="dropdown-item" href="filme.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="filme.html#producao">Notas de Produção</a></li>
-              <li><a class="dropdown-item" href="filme.html#cineastas">Os Cineastas</a></li>
-              <li><a class="dropdown-item" href="filme.html#trailer">Trailer</a></li>
-              <li><a class="dropdown-item" href="filme.html#fotos">Fotos do Filme</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Elenco</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">The Lineup</h6></li>
-              <li><a class="dropdown-item" href="elenco.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="elenco.html#looney-tunes">Looney Tunes</a></li>
-              <li><a class="dropdown-item" href="elenco.html#jogadores">Jogadores da NBA</a></li>
-              <li><a class="dropdown-item" href="elenco.html#atores">Atores</a></li>
-              <li><a class="dropdown-item" href="elenco.html#viloes">Os Vilões</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bastidores</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Behind the Jam</h6></li>
-              <li><a class="dropdown-item" href="bastidores.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="bastidores.html#personagens">Criação dos Personagens</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#esbocos">Esboços da Animação</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#making-of">Imagens do Set</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#tecnica">Notas Técnicas</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trilha Sonora</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Lunar Tunes</h6></li>
-              <li><a class="dropdown-item" href="trilha.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="trilha.html#faixas">As Músicas</a></li>
-              <li><a class="dropdown-item" href="trilha.html#destaques">Artistas em Destaque</a></li>
-              <li><a class="dropdown-item" href="trilha.html#frases">Frases do Filme</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jogos</a>
-            <ul class="dropdown-menu dropdown-menu-lg-end">
-              <li><h6 class="dropdown-header">Junior Jam</h6></li>
-              <li><a class="dropdown-item" href="jogos.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="jogos.html#quiz">Quiz dos Looney Tunes</a></li>
-              <li><a class="dropdown-item" href="jogos.html#monstars">Match the Monstars</a></li>
-              <li><a class="dropdown-item" href="jogos.html#dicas">Dicas de Basquete</a></li>
-              <li><a class="dropdown-item" href="jogos.html#colorir">Livro de Colorir</a></li>
-              <li><a class="dropdown-item" href="jogos.html#fotos">Coisas Legais para Ver</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
+{% block capa %}
   <!-- ==================== CAPA ====================
        Cenário do filme (--capa do tema, css/style.css), planeta, título,
        texto e atalhos para as seções desta página. -->
   <header class="capa">
     <div class="container capa-conteudo">
-      <img src="img/home/icone-lunartunes.png" class="capa-planeta" alt="" width="95" height="66">
+      <img src="{{ url_for('static', filename='img/home/icone-lunartunes.png') }}" class="capa-planeta" alt="" width="95" height="66">
       <h1 class="capa-titulo">Trilha Sonora</h1>
       <p class="capa-texto">
         Quando os maiores astros do basquete e os maiores personagens de desenho enfrentam alienígenas, não
@@ -115,8 +25,9 @@
       </ul>
     </div>
   </header>
+{% endblock %}
 
-  <main>
+{% block conteudo %}
 
     <!-- ==================== AS MÚSICAS ==================== -->
     <section id="faixas" class="secao">
@@ -125,7 +36,7 @@
 
         <div class="row g-4 align-items-start">
           <div class="col-12 col-lg-5 text-center">
-            <img src="img/trilha/poster.jpg" alt="Pôster da trilha sonora de Space Jam com os nomes dos artistas" width="393" height="440" class="img-fluid">
+            <img src="{{ url_for('static', filename='img/trilha/poster.jpg') }}" alt="Pôster da trilha sonora de Space Jam com os nomes dos artistas" width="393" height="440" class="img-fluid">
           </div>
           <div class="col-12 col-lg-7">
             <div class="caixa-texto">
@@ -161,25 +72,25 @@
                 <div class="row row-cols-1 row-cols-md-2 g-3">
                   <div class="col">
                     <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="audio/updoc.wav" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
+                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/updoc.wav') }}" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
                       <h4>"What's up, Doc?" <span>Pernalonga</span></h4>
                     </article>
                   </div>
                   <div class="col">
                     <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="audio/weneed.wav" aria-pressed="false" aria-label="Ouvir: We need your help"></button>
+                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/weneed.wav') }}" aria-pressed="false" aria-label="Ouvir: We need your help"></button>
                       <h4>"We need your HEEEEELP!" <span>Pernalonga</span></h4>
                     </article>
                   </div>
                   <div class="col">
                     <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="audio/huge.wav" aria-pressed="false" aria-label="Ouvir: They're huge"></button>
+                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/huge.wav') }}" aria-pressed="false" aria-label="Ouvir: They're huge"></button>
                       <h4>"They're HUGE!" <span>Pernalonga</span></h4>
                     </article>
                   </div>
                   <div class="col">
                     <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="audio/growl.wav" aria-pressed="false" aria-label="Ouvir: rugido dos Monstars"></button>
+                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/growl.wav') }}" aria-pressed="false" aria-label="Ouvir: rugido dos Monstars"></button>
                       <h4>Rugido dos Monstars <span>Os Monstars</span></h4>
                     </article>
                   </div>
@@ -208,7 +119,7 @@
         <div class="row g-4">
           <div class="col-12 col-md-6 col-lg-3">
             <div class="card card-sj">
-              <img src="img/trilha/sealcover.jpg" class="card-imagem" alt="Capa do single de Seal" width="168" height="168">
+              <img src="{{ url_for('static', filename='img/trilha/sealcover.jpg') }}" class="card-imagem" alt="Capa do single de Seal" width="168" height="168">
               <div class="card-body">
                 <h3 class="card-title h5">Seal</h3>
                 <p class="card-subtitle mb-2">"Fly Like An Eagle"</p>
@@ -222,7 +133,7 @@
           </div>
           <div class="col-12 col-md-6 col-lg-3">
             <div class="card card-sj">
-              <img src="img/trilha/quadcover.jpg" class="card-imagem" alt="Capa do single de Quad City DJ's" width="168" height="168">
+              <img src="{{ url_for('static', filename='img/trilha/quadcover.jpg') }}" class="card-imagem" alt="Capa do single de Quad City DJ's" width="168" height="168">
               <div class="card-body">
                 <h3 class="card-title h5">Quad City DJ's</h3>
                 <p class="card-subtitle mb-2">"Space Jam"</p>
@@ -235,7 +146,7 @@
           </div>
           <div class="col-12 col-md-6 col-lg-3">
             <div class="card card-sj">
-              <img src="img/trilha/rkellycover.jpg" class="card-imagem" alt="Capa do single de R. Kelly" width="168" height="168">
+              <img src="{{ url_for('static', filename='img/trilha/rkellycover.jpg') }}" class="card-imagem" alt="Capa do single de R. Kelly" width="168" height="168">
               <div class="card-body">
                 <h3 class="card-title h5">R. Kelly</h3>
                 <p class="card-subtitle mb-2">"I Believe I Can Fly"</p>
@@ -248,7 +159,7 @@
           </div>
           <div class="col-12 col-md-6 col-lg-3">
             <div class="card card-sj">
-              <img src="img/trilha/all4one.jpg" class="card-imagem" alt="Capa do single de All-4-One" width="168" height="168">
+              <img src="{{ url_for('static', filename='img/trilha/all4one.jpg') }}" class="card-imagem" alt="Capa do single de All-4-One" width="168" height="168">
               <div class="card-body">
                 <h3 class="card-title h5">All-4-One</h3>
                 <p class="card-subtitle mb-2">"I Turn To You"</p>
@@ -266,7 +177,7 @@
     <!-- ==================== FRASES DO FILME ====================
          Os sons que o site de 1996 oferecia para baixar. Cada botão data-som
          toca o arquivo da pasta audio/ no player <audio> abaixo
-         (js/script.js, parte 7). -->
+         (js/script.js, "Frases do Filme"). -->
     <section id="frases" class="secao">
       <div class="container">
         <h2 class="titulo-texto">Frases do Filme</h2>
@@ -278,7 +189,7 @@
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 frases">
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/updoc.wav" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/updoc.wav') }}" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
               <p>
                 <span class="frase-texto">"What's up, Doc?"</span>
                 <span class="frase-traducao">O que é que há, velhinho?</span>
@@ -288,7 +199,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/care.wav" aria-pressed="false" aria-label="Ouvir: What do we care?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/care.wav') }}" aria-pressed="false" aria-label="Ouvir: What do we care?"></button>
               <p>
                 <span class="frase-texto">"What do we care?"</span>
                 <span class="frase-traducao">E a gente com isso?</span>
@@ -298,7 +209,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/easter.wav" aria-pressed="false" aria-label="Ouvir: You were expecting maybe the Easter Bunny?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/easter.wav') }}" aria-pressed="false" aria-label="Ouvir: You were expecting maybe the Easter Bunny?"></button>
               <p>
                 <span class="frase-texto">"You were expecting maybe the Easter Bunny?"</span>
                 <span class="frase-traducao">Estava esperando o Coelhinho da Páscoa?</span>
@@ -308,7 +219,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/explanation.wav" aria-pressed="false" aria-label="Ouvir: Pernalonga explica a situação"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/explanation.wav') }}" aria-pressed="false" aria-label="Ouvir: Pernalonga explica a situação"></button>
               <p>
                 <span class="frase-texto">Pernalonga explica a situação</span>
                 <span class="frase-quem">Pernalonga</span>
@@ -317,7 +228,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/weneed.wav" aria-pressed="false" aria-label="Ouvir: We need your HEEEEELP!"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/weneed.wav') }}" aria-pressed="false" aria-label="Ouvir: We need your HEEEEELP!"></button>
               <p>
                 <span class="frase-texto">"We need your HEEEEELP!"</span>
                 <span class="frase-traducao">Precisamos da sua AJUUUUDA!</span>
@@ -327,7 +238,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/huge.wav" aria-pressed="false" aria-label="Ouvir: They're HUGE!"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/huge.wav') }}" aria-pressed="false" aria-label="Ouvir: They're HUGE!"></button>
               <p>
                 <span class="frase-texto">"They're HUGE!"</span>
                 <span class="frase-traducao">Eles são ENORMES!</span>
@@ -337,7 +248,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/looney.wav" aria-pressed="false" aria-label="Ouvir: Correction! We're Looney Tunes!..."></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/looney.wav') }}" aria-pressed="false" aria-label="Ouvir: Correction! We're Looney Tunes!..."></button>
               <p>
                 <span class="frase-texto">"Correction! We're Looney Tunes!..."</span>
                 <span class="frase-traducao">Correção! Nós somos Looney Tunes!...</span>
@@ -347,7 +258,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/nuts.wav" aria-pressed="false" aria-label="Ouvir: You guys are nuts."></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/nuts.wav') }}" aria-pressed="false" aria-label="Ouvir: You guys are nuts."></button>
               <p>
                 <span class="frase-texto">"You guys are nuts."</span>
                 <span class="frase-traducao">Vocês são malucos.</span>
@@ -357,7 +268,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/goingon.wav" aria-pressed="false" aria-label="Ouvir: What's going on here?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/goingon.wav') }}" aria-pressed="false" aria-label="Ouvir: What's going on here?"></button>
               <p>
                 <span class="frase-texto">"What's going on here?"</span>
                 <span class="frase-traducao">O que está acontecendo aqui?</span>
@@ -367,7 +278,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/smile.wav" aria-pressed="false" aria-label="Ouvir: Smile, okay?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/smile.wav') }}" aria-pressed="false" aria-label="Ouvir: Smile, okay?"></button>
               <p>
                 <span class="frase-texto">"Smile, okay?"</span>
                 <span class="frase-traducao">Sorria, tá?</span>
@@ -377,7 +288,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/taking.wav" aria-pressed="false" aria-label="Ouvir: We are taking you to our theme park in outer space..."></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/taking.wav') }}" aria-pressed="false" aria-label="Ouvir: We are taking you to our theme park in outer space..."></button>
               <p>
                 <span class="frase-texto">"We are taking you to our theme park in outer space..."</span>
                 <span class="frase-traducao">Vamos levar vocês para o nosso parque no espaço...</span>
@@ -387,7 +298,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/slaves.wav" aria-pressed="false" aria-label="Ouvir: You will be our slaves."></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/slaves.wav') }}" aria-pressed="false" aria-label="Ouvir: You will be our slaves."></button>
               <p>
                 <span class="frase-texto">"You will be our slaves."</span>
                 <span class="frase-traducao">Vocês serão nossos escravos.</span>
@@ -397,7 +308,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/muscle.wav" aria-pressed="false" aria-label="Ouvir: Don't move a muscle!"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/muscle.wav') }}" aria-pressed="false" aria-label="Ouvir: Don't move a muscle!"></button>
               <p>
                 <span class="frase-texto">"Don't move a muscle!"</span>
                 <span class="frase-traducao">Ninguém se mexe!</span>
@@ -407,7 +318,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/lookingat.wav" aria-pressed="false" aria-label="Ouvir: What are you lookin' at?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/lookingat.wav') }}" aria-pressed="false" aria-label="Ouvir: What are you lookin' at?"></button>
               <p>
                 <span class="frase-texto">"What are you lookin' at?"</span>
                 <span class="frase-traducao">Tá olhando o quê?</span>
@@ -417,7 +328,7 @@
           </div>
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="audio/growl.wav" aria-pressed="false" aria-label="Ouvir: Rugido dos Monstars"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/growl.wav') }}" aria-pressed="false" aria-label="Ouvir: Rugido dos Monstars"></button>
               <p>
                 <span class="frase-texto">Rugido dos Monstars</span>
                 <span class="frase-quem">Monstars</span>
@@ -428,24 +339,4 @@
       </div>
     </section>
 
-  </main>
-
-  <!-- ==================== RODAPÉ (igual em todas as páginas) ==================== -->
-  <footer class="rodape">
-    <!-- Mapa do site: preenchido pelo js/script.js (parte 4) -->
-    <nav id="mapa" class="mapa-rodape" aria-label="Mapa do site"></nav>
-    <p class="mb-2">
-      <a href="https://www.spacejam.com/1996/" target="_blank" rel="noopener">Site original de 1996 <span aria-hidden="true">↗</span></a>
-    </p>
-    <p class="mb-1">SPACE JAM, personagens, nomes e elementos relacionados são marcas registradas da Warner Bros. &copy; 1996.</p>
-    <p class="mb-0">Versão remasterizada feita como trabalho acadêmico de Introdução ao Desenvolvimento Web, sem fins comerciais.</p>
-  </footer>
-
-  <button type="button" class="btn-topo" aria-label="Voltar ao topo">&#9650;</button>
-
-  <!-- Bootstrap 5 (JS) e scripts do site -->
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
-</body>
-
-</html>
+{% endblock %}

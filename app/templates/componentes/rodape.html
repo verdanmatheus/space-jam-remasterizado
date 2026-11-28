@@ -1,0 +1,24 @@
+{# Rodapé com o mapa do site: uma coluna por item do menu (app/navegacao.py) #}
+<footer class="rodape">
+  <div class="container">
+    <nav class="mapa-rodape" aria-label="Mapa do site">
+      {% for item in menu if item.no_rodape %}
+      <div>
+        <h2><a href="{{ url_for(item.endpoint) }}">{{ item.titulo }}</a></h2>
+        {% if item.secoes %}
+        <ul>
+          {% for link in item.secoes %}
+          <li><a href="{{ url_for(link.endpoint or item.endpoint, _anchor=link.ancora or None) }}">{{ link.texto }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </nav>
+    <p class="mb-2">
+      <a href="https://www.spacejam.com/1996/" target="_blank" rel="noopener">Site original de 1996 <span aria-hidden="true">↗</span></a>
+    </p>
+    <p class="mb-1">SPACE JAM, personagens, nomes e elementos relacionados são marcas registradas da Warner Bros. &copy; 1996.</p>
+    <p class="mb-0">Versão remasterizada feita como trabalho acadêmico de Introdução ao Desenvolvimento Web, sem fins comerciais.</p>
+  </div>
+</footer>

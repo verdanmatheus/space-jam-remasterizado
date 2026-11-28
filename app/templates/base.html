@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Space Jam{% endblock %}</title>
+  <meta name="description" content="{% block descricao %}Space Jam (1996): o site oficial do filme, remasterizado.{% endblock %}">
+  <link rel="icon" href="{{ url_for('static', filename='img/comum/littlelogo.png') }}">
+  <!-- Bootstrap 5 (CSS), salvo no projeto: funciona sem internet -->
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <!-- Estilo do site: vem depois do Bootstrap para poder sobrescrever -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block estilos %}{% endblock %}
+</head>
+
+<!-- O tema define as cores da página (css/style.css, seção 1) -->
+<body class="{% block tema %}{% endblock %}">
+
+  {% include "componentes/menu.html" %}
+
+  {% block capa %}{% endblock %}
+
+  <main>
+    {% include "componentes/mensagens.html" %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  {% include "componentes/rodape.html" %}
+
+  <button type="button" class="btn-topo" aria-label="Voltar ao topo">&#9650;</button>
+
+  {% block modais %}{% endblock %}
+
+  <!-- Bootstrap 5 (JS) e scripts do site -->
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

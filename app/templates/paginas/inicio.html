@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block titulo %}Space Jam{% endblock %}
+{% block descricao %}Space Jam (1996): o site oficial do filme, remasterizado.{% endblock %}
+{% block tema %}home{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/inicio.css') }}" rel="stylesheet">{% endblock %}
+
+{% block conteudo %}
+
+    <!-- ==================== BOAS-VINDAS E PLANETAS ====================
+         Posição dos planetas no desktop: css/inicio.css
+         (grid-template-areas). No celular, seguem a ordem deste HTML. -->
+    <div class="container text-center">
+      <h1 class="boas-vindas">Bem-vindo ao Space Jam!</h1>
+      <p class="boas-vindas-texto">Clique em um planeta para explorar.</p>
+
+      <nav class="orbita" aria-label="Seções do site">
+        <div class="logo">
+          <img src="{{ url_for('static', filename='img/home/p-jamlogo.png') }}" alt="Space Jam" width="272" height="165">
+        </div>
+
+        <a class="planeta jamcentral" href="{{ url_for('paginas.filme') }}">
+          <img src="{{ url_for('static', filename='img/home/icone-jamcentral.png') }}" alt="Jam Central" width="76" height="76">
+          <span class="planeta-nome">O Filme</span>
+        </a>
+        <a class="planeta lineup" href="{{ url_for('elenco.index') }}">
+          <img src="{{ url_for('static', filename='img/home/icone-lineup.png') }}" alt="The Lineup" width="132" height="84">
+          <span class="planeta-nome">Elenco</span>
+        </a>
+        <a class="planeta behind" href="{{ url_for('paginas.bastidores') }}">
+          <img src="{{ url_for('static', filename='img/home/icone-behind.png') }}" alt="Behind the Jam" width="77" height="76">
+          <span class="planeta-nome">Bastidores</span>
+        </a>
+        <a class="planeta lunar" href="{{ url_for('trilha.index') }}">
+          <img src="{{ url_for('static', filename='img/home/icone-lunartunes.png') }}" alt="Lunar Tunes" width="122" height="84">
+          <span class="planeta-nome">Trilha Sonora</span>
+        </a>
+        <a class="planeta junior" href="{{ url_for('jogos.index') }}">
+          <img src="{{ url_for('static', filename='img/home/icone-junior.png') }}" alt="Junior Jam" width="75" height="76">
+          <span class="planeta-nome">Jogos</span>
+        </a>
+        <a class="planeta bball" href="{{ url_for('elenco.index') }}#jogadores">
+          <img src="{{ url_for('static', filename='img/home/icone-bball.png') }}" alt="Planet B-Ball" width="80" height="76">
+          <span class="planeta-nome">Jogadores da NBA</span>
+        </a>
+      </nav>
+
+      <!-- Link externo para a loja (abre em nova aba) -->
+      <nav class="link-loja" aria-label="Link externo">
+        <a href="https://shop.looneytunes.com/spacejam96" target="_blank" rel="noopener">
+          <img src="{{ url_for('static', filename='img/home/icone-studiostore.png') }}" alt="" width="26" height="26">Loja <span aria-hidden="true">↗</span><span class="visually-hidden"> (abre em nova aba)</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- ==================== COMECE POR AQUI ====================
+         Faixa própria, com fundo escuro. O card inteiro é clicável
+         (classe stretched-link do Bootstrap). -->
+    <section class="destaques" aria-labelledby="titulo-destaques">
+      <div class="container">
+        <h2 id="titulo-destaques" class="titulo-texto">Comece por aqui</h2>
+        <p class="destaques-texto">O melhor do site em um clique</p>
+        <div class="row g-3">
+          {% for imagem, endpoint, ancora, titulo, area in destaques %}
+          <div class="col-6 col-lg-4">
+            <div class="card destaque">
+              <img src="{{ url_for('static', filename='img/jogos/fotos/' ~ imagem) }}" class="destaque-imagem" alt="" width="720" height="432">
+              <div class="card-body">
+                <a href="{{ url_for(endpoint, _anchor=ancora) }}" class="stretched-link">{{ titulo }}</a>
+                <small>{{ area }}</small>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+{% endblock %}

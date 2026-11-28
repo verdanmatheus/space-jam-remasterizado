@@ -1,0 +1,30 @@
+{# Macros usadas por várias páginas.
+   Para usar: {% import "componentes/macros.html" as m %} e depois {{ m.foto(...) }} #}
+
+
+{# Foto de galeria: abre ampliada no lightbox; a legenda é o alt.
+   desenho=true deixa o fundo branco e mostra o desenho inteiro, sem recorte. #}
+{% macro foto(arquivo, legenda, desenho=false) -%}
+<a href="{{ url_for('static', filename=arquivo) }}" class="foto{% if desenho %} desenho{% endif %}" data-lightbox><img src="{{ url_for('static', filename=arquivo) }}" alt="{{ legenda }}" loading="lazy"></a>
+{%- endmacro %}
+
+
+{# Imagem da pasta static/ com largura e altura (mantêm o tamanho na tela
+   mesmo quando a imagem é trocada por uma versão ampliada por IA) #}
+{% macro imagem(arquivo, alt, largura, altura, classe="") -%}
+<img src="{{ url_for('static', filename=arquivo) }}"{% if classe %} class="{{ classe }}"{% endif %} alt="{{ alt }}" width="{{ largura }}" height="{{ altura }}">
+{%- endmacro %}
+
+
+{# Campo de formulário (Flask-WTF) com rótulo e erros no estilo do Bootstrap.
+   Argumentos extras viram atributos do campo: m.campo(form.nome, maxlength=40) #}
+{% macro campo(campo) -%}
+{% set classe = "form-select" if campo.type == "SelectField" else "form-control" %}
+<div class="mb-3">
+  {{ campo.label(class_="form-label") }}
+  {{ campo(class_=classe ~ (" is-invalid" if campo.errors else ""), **kwargs) }}
+  {% for erro in campo.errors %}
+  <div class="invalid-feedback">{{ erro }}</div>
+  {% endfor %}
+</div>
+{%- endmacro %}

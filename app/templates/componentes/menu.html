@@ -1,0 +1,36 @@
+{# Menu do topo, montado a partir de app/navegacao.py.
+   O item da página atual recebe "active" (função item_ativo). #}
+{% set ultimo_dropdown = menu | selectattr("secoes") | list | last %}
+<nav class="navbar navbar-expand-lg navbar-dark navbar-sj sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('paginas.inicio') }}">
+      <img src="{{ url_for('static', filename='img/comum/littlelogo.png') }}" alt="Space Jam: voltar ao início" width="70" height="60">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+      aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu-principal">
+      <ul class="navbar-nav ms-auto">
+        {% for item in menu %}
+          {% set ativo = item_ativo(item) %}
+          {% if item.secoes %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle{% if ativo %} active{% endif %}"{% if ativo %} aria-current="page"{% endif %} href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ item.titulo }}</a>
+            <ul class="dropdown-menu{% if item is sameas ultimo_dropdown %} dropdown-menu-lg-end{% endif %}">
+              <li><h6 class="dropdown-header">{{ item.original }}</h6></li>
+              <li><a class="dropdown-item" href="{{ url_for(item.endpoint) }}">Visão geral</a></li>
+              <li><hr class="dropdown-divider"></li>
+              {% for link in item.secoes %}
+              <li><a class="dropdown-item" href="{{ url_for(link.endpoint or item.endpoint, _anchor=link.ancora or None) }}">{{ link.texto }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link{% if ativo %} active{% endif %}"{% if ativo %} aria-current="page"{% endif %} href="{{ url_for(item.endpoint) }}">{{ item.titulo }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</nav>

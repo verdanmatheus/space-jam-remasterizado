@@ -61,7 +61,11 @@ const PERGUNTAS = [
   }
 ];
 
-const LETRAS = ['a', 'b', 'c', 'd'];      // imagens img/jogos/quiz/a.png, b.png...
+const LETRAS = ['a', 'b', 'c', 'd'];      // imagens a.png, b.png... da pasta do quiz
+
+// Pasta das imagens do quiz: vem do HTML (data-pasta-imagens), montada pelo url_for do Flask
+const secaoQuiz = document.getElementById('quiz');
+const PASTA_QUIZ = secaoQuiz ? secaoQuiz.dataset.pastaImagens : '';
 
 const quiz = {
   numero: document.getElementById('quiz-numero'),
@@ -88,7 +92,7 @@ function mostrarPergunta() {
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = 'btn opcao-quiz';
-    botao.innerHTML = '<img src="img/jogos/quiz/' + LETRAS[indice] + '.png" alt="' +
+    botao.innerHTML = '<img src="' + PASTA_QUIZ + LETRAS[indice] + '.png" alt="' +
       LETRAS[indice].toUpperCase() + '" width="21" height="21"> ';
     botao.append(texto);                 // append evita problemas com aspas no texto
     botao.addEventListener('click', function () {
@@ -108,10 +112,10 @@ function responder(indice, botaoClicado) {
 
   if (indice === item.correta) {
     quiz.pontos++;
-    quiz.feedback.innerHTML = '<img src="img/jogos/quiz/right.png" alt="Certo!" width="112" height="34">';
+    quiz.feedback.innerHTML = '<img src="' + PASTA_QUIZ + 'right.png" alt="Certo!" width="112" height="34">';
   } else {
     botaoClicado.classList.add('errada');
-    quiz.feedback.innerHTML = '<img src="img/jogos/quiz/wrong.png" alt="Errado!" width="112" height="34">';
+    quiz.feedback.innerHTML = '<img src="' + PASTA_QUIZ + 'wrong.png" alt="Errado!" width="112" height="34">';
   }
 
   const explicacao = document.createElement('p');
@@ -161,7 +165,9 @@ if (quiz.pergunta) {
    Para cada Nerdluck (em preto e branco), a pessoa escolhe em qual Monstar
    ele se transforma. Acertando, aparece a animação da transformação.
    ========================================================================== */
-const PASTA_MATCH = 'img/jogos/monstars/';
+// Pasta das imagens do jogo: vem do HTML (data-pasta-imagens), montada pelo url_for do Flask
+const secaoMatch = document.getElementById('monstars');
+const PASTA_MATCH = secaoMatch ? secaoMatch.dataset.pastaImagens : '';
 
 const RODADAS = [
   { nerdluck: 'nerdluck1.png', correta: 'zilch',  animacao: 'orange.gif' },

@@ -1,0 +1,12 @@
+# Ambiente virtual e segredos
+venv/
+.venv/
+.env
+
+# Gerados pelo app
+instance/
+logs/
+
+# Python
+__pycache__/
+*.pyc

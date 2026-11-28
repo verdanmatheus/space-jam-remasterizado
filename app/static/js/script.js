@@ -4,11 +4,13 @@
    1. Lightbox: abre as fotos ampliadas numa janela (modal do Bootstrap)
    2. Botão "voltar ao topo"
    3. Imprimir desenho (livro de colorir da Junior Jam)
-   4. Mapa do site no rodapé (montado a partir do menu)
-   5. Faixas com rolagem lateral (botões ‹ ›)
-   6. "Ler a história" (Looney Tunes Bios)
-   7. Frases do Filme (sons da Trilha Sonora)
-   8. Títulos animados (letras que piscam em onda)
+   4. Faixas com rolagem lateral (botões ‹ ›)
+   5. "Ler a história" (Looney Tunes Bios)
+   6. Frases do Filme (sons da Trilha Sonora)
+   7. Títulos animados (letras que piscam em onda)
+
+   O menu e o mapa do site do rodapé são montados pelo Flask, a partir do
+   app/navegacao.py: não precisam de JavaScript.
    ========================================================================== */
 
 
@@ -68,40 +70,7 @@ document.querySelectorAll('[data-imprimir]').forEach(function (link) {
 });
 
 
-/* 4. MAPA DO SITE NO RODAPÉ
-   Copia os drop-downs do menu para o <nav id="mapa">, então mudar o menu
-   já muda o mapa. Cada drop-down vira uma coluna: o título leva ao primeiro
-   item (Visão geral) e a lista tem os outros. */
-const mapaRodape = document.getElementById('mapa');
-
-if (mapaRodape) {
-  document.querySelectorAll('.navbar-sj .dropdown').forEach(function (menu) {
-    const itens = menu.querySelectorAll('.dropdown-item');
-    const coluna = document.createElement('div');
-
-    const titulo = document.createElement('h2');
-    const linkTitulo = document.createElement('a');
-    linkTitulo.href = itens[0].getAttribute('href');
-    linkTitulo.textContent = menu.querySelector('.dropdown-toggle').textContent;
-    titulo.appendChild(linkTitulo);
-
-    const lista = document.createElement('ul');
-    for (let i = 1; i < itens.length; i++) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = itens[i].getAttribute('href');
-      link.textContent = itens[i].textContent;
-      item.appendChild(link);
-      lista.appendChild(item);
-    }
-
-    coluna.append(titulo, lista);
-    mapaRodape.appendChild(coluna);
-  });
-}
-
-
-/* 5. FAIXAS COM ROLAGEM LATERAL
+/* 4. FAIXAS COM ROLAGEM LATERAL
    Os botões ‹ › rolam o trilho quase uma tela para o lado. No começo da
    faixa o ‹ some; no fim, some o ›. */
 document.querySelectorAll('.faixa').forEach(function (faixa) {
@@ -128,7 +97,7 @@ document.querySelectorAll('.faixa').forEach(function (faixa) {
 });
 
 
-/* 6. "LER A HISTÓRIA" (Looney Tunes Bios)
+/* 5. "LER A HISTÓRIA" (Looney Tunes Bios)
    O botão data-historia copia a imagem, o "No Brasil" e o texto completo do
    card para a janela #historia. O título vem do alt da imagem-título. */
 const janelaHistoria = document.getElementById('historia');
@@ -155,7 +124,7 @@ if (janelaHistoria) {
 }
 
 
-/* 7. FRASES DO FILME (trilha.html)
+/* 6. FRASES DO FILME (Trilha Sonora)
    Cada botão data-som toca o seu arquivo no player <audio id="player-frases">.
    Tocar outra frase para a anterior; clicar de novo na mesma para. */
 const player = document.getElementById('player-frases');
@@ -190,7 +159,7 @@ if (player) {
 }
 
 
-/* 8. TÍTULOS ANIMADOS
+/* 7. TÍTULOS ANIMADOS
    Cada título com a classe "titulo-animado" é separado em palavras e letras. Quando o
    título aparece na tela, ganha a classe "animando" e o CSS faz as letras piscarem em
    onda uma vez. Sem JavaScript, o título aparece como texto normal, já colorido. */

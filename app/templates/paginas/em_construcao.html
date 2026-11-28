@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}Em construção | Space Jam{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container pagina-erro">
+        <img src="{{ url_for('static', filename='img/comum/littlelogo.png') }}" alt="" width="70" height="60">
+        <h1>Essa página está em construção</h1>
+        <p class="intro">O time ainda está treinando esta jogada. Volte daqui a pouco.</p>
+        <a class="btn btn-sj btn-lg" href="{{ url_for('paginas.inicio') }}">Voltar ao início</a>
+      </div>
+    </section>
+{% endblock %}

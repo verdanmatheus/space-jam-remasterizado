@@ -1,0 +1,10 @@
+{# Mensagens "flash" (ex.: "Recado publicado"), mostradas uma vez depois de um envio #}
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+  {% if mensagens %}
+  <div class="container mensagens" role="status">
+    {% for categoria, texto in mensagens %}
+    <div class="alert alert-{{ categoria }} alerta-sj">{{ texto }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}

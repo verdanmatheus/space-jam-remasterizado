@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página não encontrada | Space Jam{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container pagina-erro">
+        <img src="{{ url_for('static', filename='img/comum/littlelogo.png') }}" alt="" width="70" height="60">
+        <h1>Essa bola saiu da quadra</h1>
+        <p class="intro">
+          A página que você procurou não existe ou mudou de lugar. Confira o endereço ou volte ao início.
+        </p>
+        <a class="btn btn-sj btn-lg" href="{{ url_for('paginas.inicio') }}">Voltar ao início</a>
+      </div>
+    </section>
+{% endblock %}

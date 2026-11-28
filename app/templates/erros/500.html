@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %}Erro no servidor | Space Jam{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container pagina-erro">
+        <img src="{{ url_for('static', filename='img/comum/littlelogo.png') }}" alt="" width="70" height="60">
+        <h1>Falta técnica do nosso lado</h1>
+        <p class="intro">
+          Algo deu errado no servidor e o erro foi registrado no log. Tente de novo daqui a pouco.
+        </p>
+        <a class="btn btn-sj btn-lg" href="{{ url_for('paginas.inicio') }}">Voltar ao início</a>
+      </div>
+    </section>
+{% endblock %}

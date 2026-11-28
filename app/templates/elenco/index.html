@@ -1,113 +1,22 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Lineup | Space Jam</title>
-  <meta name="description" content="The Lineup: Looney Tunes, jogadores da NBA, atores e vilões de Space Jam (1996).">
-  <link rel="icon" href="img/comum/littlelogo.png">
-  <!-- Bootstrap 5 (CSS), salvo no projeto: funciona sem internet -->
-  <link href="css/bootstrap.min.css" rel="stylesheet">
-  <!-- Estilo do site: vem depois do Bootstrap para poder sobrescrever -->
-  <link href="css/style.css" rel="stylesheet">
-</head>
+{% block titulo %}The Lineup | Space Jam{% endblock %}
+{% block descricao %}The Lineup: Looney Tunes, jogadores da NBA, atores e vilões de Space Jam (1996).{% endblock %}
+{% block tema %}tema-lineup{% endblock %}
 
-<!-- Tema do Lineup (cores no css/style.css, seção 1) -->
-<body class="tema-lineup">
-
-  <!-- ==================== MENU (igual em todas as páginas) ====================
-       Se mudar o menu, mude em TODAS as páginas (no VS Code: Ctrl+Shift+H).
-       Na página atual, o link da seção recebe class="active". -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-sj sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">
-        <img src="img/comum/littlelogo.png" alt="Space Jam: voltar ao início" width="70" height="60">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
-        aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu-principal">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">O Filme</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Jam Central</h6></li>
-              <li><a class="dropdown-item" href="filme.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="filme.html#producao">Notas de Produção</a></li>
-              <li><a class="dropdown-item" href="filme.html#cineastas">Os Cineastas</a></li>
-              <li><a class="dropdown-item" href="filme.html#trailer">Trailer</a></li>
-              <li><a class="dropdown-item" href="filme.html#fotos">Fotos do Filme</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Elenco</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">The Lineup</h6></li>
-              <li><a class="dropdown-item" href="elenco.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="elenco.html#looney-tunes">Looney Tunes</a></li>
-              <li><a class="dropdown-item" href="elenco.html#jogadores">Jogadores da NBA</a></li>
-              <li><a class="dropdown-item" href="elenco.html#atores">Atores</a></li>
-              <li><a class="dropdown-item" href="elenco.html#viloes">Os Vilões</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bastidores</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Behind the Jam</h6></li>
-              <li><a class="dropdown-item" href="bastidores.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="bastidores.html#personagens">Criação dos Personagens</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#esbocos">Esboços da Animação</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#making-of">Imagens do Set</a></li>
-              <li><a class="dropdown-item" href="bastidores.html#tecnica">Notas Técnicas</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trilha Sonora</a>
-            <ul class="dropdown-menu">
-              <li><h6 class="dropdown-header">Lunar Tunes</h6></li>
-              <li><a class="dropdown-item" href="trilha.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="trilha.html#faixas">As Músicas</a></li>
-              <li><a class="dropdown-item" href="trilha.html#destaques">Artistas em Destaque</a></li>
-              <li><a class="dropdown-item" href="trilha.html#frases">Frases do Filme</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jogos</a>
-            <ul class="dropdown-menu dropdown-menu-lg-end">
-              <li><h6 class="dropdown-header">Junior Jam</h6></li>
-              <li><a class="dropdown-item" href="jogos.html">Visão geral</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="jogos.html#quiz">Quiz dos Looney Tunes</a></li>
-              <li><a class="dropdown-item" href="jogos.html#monstars">Match the Monstars</a></li>
-              <li><a class="dropdown-item" href="jogos.html#dicas">Dicas de Basquete</a></li>
-              <li><a class="dropdown-item" href="jogos.html#colorir">Livro de Colorir</a></li>
-              <li><a class="dropdown-item" href="jogos.html#fotos">Coisas Legais para Ver</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
+{% block capa %}
   <!-- ==================== CAPA ====================
        Cenário do filme (--capa do tema, css/style.css), planeta, título,
        texto e atalhos para as seções desta página. -->
   <header class="capa">
     <div class="container capa-conteudo">
-      <img src="img/home/icone-lineup.png" class="capa-planeta" alt="" width="63" height="40">
+      <img src="{{ url_for('static', filename='img/home/icone-lineup.png') }}" class="capa-planeta" alt="" width="63" height="40">
       <h1 class="capa-titulo">Elenco</h1>
       <p class="capa-texto">
         O elenco, os personagens, os jogadores, os Looney Tunes! Quando foi que Michael Jordan virou ator?
         Quem são os Monstars, e como eles conseguem fazer até o Taz desmaiar? Há quanto tempo o Pernalonga
         deixa o Patolino maluco? Leia tudo aqui e depois teste o que aprendeu no
-        <a href="jogos.html#quiz">Quiz dos Looney Tunes</a>.
+        <a href="{{ url_for('jogos.index') }}#quiz">Quiz dos Looney Tunes</a>.
       </p>
       <ul class="subnav capa-atalhos">
         <li><a href="#looney-tunes">Looney Tunes</a></li>
@@ -117,8 +26,9 @@
       </ul>
     </div>
   </header>
+{% endblock %}
 
-  <main>
+{% block conteudo %}
 
     <!-- ==================== LOONEY TUNES ==================== -->
     <section id="looney-tunes" class="secao">
@@ -130,15 +40,15 @@
         </p>
 
         <!-- Faixa com rolagem lateral. O card mostra o texto resumido; o botão
-             "Ler a história" abre o texto completo (js/script.js, parte 6). -->
+             "Ler a história" abre o texto completo (js/script.js, "Ler a história"). -->
         <div class="faixa" role="region" aria-label="Biografias dos Looney Tunes">
           <button type="button" class="faixa-botao anterior" aria-label="Anteriores">&lsaquo;</button>
           <div class="faixa-trilho" tabindex="0">
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-bugs.jpg" class="card-imagem" alt="Pernalonga" width="270" height="206">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-bugs.jpg') }}" class="card-imagem" alt="Pernalonga" width="270" height="206">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-bugs.png" class="titulo-imagem" alt="Bugs Bunny" width="161" height="27"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-bugs.png') }}" class="titulo-imagem" alt="Bugs Bunny" width="161" height="27"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Pernalonga</p>
                   <p class="card-text">
                     O astro dos Looney Tunes já foi chamado de "clássico", "uma instituição americana" e "um dos
@@ -152,9 +62,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-daffy.jpg" class="card-imagem" alt="Patolino" width="206" height="270">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-daffy.jpg') }}" class="card-imagem" alt="Patolino" width="206" height="270">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-daffy.png" class="titulo-imagem" alt="Daffy Duck" width="152" height="29"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-daffy.png') }}" class="titulo-imagem" alt="Daffy Duck" width="152" height="29"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Patolino</p>
                   <p class="card-text">
                     Um dos únicos grandes astros da Warner que surgiram antes do Pernalonga. Estreou em
@@ -167,9 +77,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-porky.jpg" class="card-imagem" alt="Gaguinho" width="270" height="206">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-porky.jpg') }}" class="card-imagem" alt="Gaguinho" width="270" height="206">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-porky.png" class="titulo-imagem" alt="Porky Pig" width="128" height="29"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-porky.png') }}" class="titulo-imagem" alt="Porky Pig" width="128" height="29"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Gaguinho</p>
                   <p class="card-text">
                     O primeiro dos astros da Warner. Virou estrela em <i>I Haven't Got a Hat</i> (1935), de Friz
@@ -182,9 +92,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-taz.jpg" class="card-imagem" alt="Taz" width="206" height="270">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-taz.jpg') }}" class="card-imagem" alt="Taz" width="206" height="270">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-taz.png" class="titulo-imagem" alt="Taz" width="48" height="22"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-taz.png') }}" class="titulo-imagem" alt="Taz" width="48" height="22"></h3>
                   <p class="card-subtitle mb-2">O Diabo da Tasmânia</p>
                   <p class="card-text">
                     O mais novo e, para muitos, o mais empolgante dos personagens clássicos. Estreou em
@@ -198,9 +108,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-slytweety.jpg" class="card-imagem" alt="Frajola e Piu-Piu" width="206" height="270">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-slytweety.jpg') }}" class="card-imagem" alt="Frajola e Piu-Piu" width="206" height="270">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-slytweety.png" class="titulo-imagem" alt="Sylvester &amp; Tweety" width="255" height="29"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-slytweety.png') }}" class="titulo-imagem" alt="Sylvester &amp; Tweety" width="255" height="29"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Frajola e Piu-Piu</p>
                   <p class="card-text">
                     A dupla estreou em <i>Tweetie Pie</i> (1947), de Friz Freleng, que deu à Warner o seu
@@ -213,9 +123,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-elmer.jpg" class="card-imagem" alt="Hortelino Troca-Letras" width="206" height="270">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-elmer.jpg') }}" class="card-imagem" alt="Hortelino Troca-Letras" width="206" height="270">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-elmer.png" class="titulo-imagem" alt="Elmer Fudd" width="155" height="23"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-elmer.png') }}" class="titulo-imagem" alt="Elmer Fudd" width="155" height="23"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Hortelino Troca-Letras</p>
                   <p class="card-text">
                     O caçador que apontou a espingarda para o Pernalonga em <i>A Wild Hare</i> (1940) e foi o
@@ -228,9 +138,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj bio">
-                <img src="img/elenco/looney/c-coyoterr.jpg" class="card-imagem" alt="Coiote e Papa-Léguas" width="206" height="270">
+                <img src="{{ url_for('static', filename='img/elenco/looney/c-coyoterr.jpg') }}" class="card-imagem" alt="Coiote e Papa-Léguas" width="206" height="270">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/looney/ct-coyoterr.png" class="titulo-imagem" alt="Wile E. Coyote &amp; Road Runner" width="257" height="53"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/looney/ct-coyoterr.png') }}" class="titulo-imagem" alt="Wile E. Coyote &amp; Road Runner" width="257" height="53"></h3>
                   <p class="card-subtitle mb-2">No Brasil: Coiote e Papa-Léguas</p>
                   <p class="card-text">
                     Criados no fim dos anos 1940 por Michael Maltese e Chuck Jones como uma paródia das
@@ -247,7 +157,7 @@
         </div>
 
         <p class="text-center mt-4 mb-0">
-          <img src="img/elenco/cl-tunesquad.png" alt="Tune Squad" width="180" height="113"><br>
+          <img src="{{ url_for('static', filename='img/elenco/cl-tunesquad.png') }}" alt="Tune Squad" width="180" height="113"><br>
           <i>Textos de Joe Adamson, historiador de cinema, autor de <b>Bugs Bunny: Fifty Years and Only One
           Grey Hare</b> e <b>Tex Avery: King of Cartoons</b>.</i>
         </p>
@@ -269,9 +179,9 @@
           <div class="faixa-trilho" tabindex="0">
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-jordan.jpg" class="card-imagem" alt="Michael Jordan" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-jordan.jpg') }}" class="card-imagem" alt="Michael Jordan" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-jordan.png" class="titulo-imagem" alt="Michael Jordan" width="208" height="23"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-jordan.png') }}" class="titulo-imagem" alt="Michael Jordan" width="208" height="23"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>Chicago Bulls</b></li>
                     <li>Posição: <b>Armador</b></li>
@@ -285,9 +195,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-ewing.jpg" class="card-imagem" alt="Patrick Ewing" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-ewing.jpg') }}" class="card-imagem" alt="Patrick Ewing" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-ewing.png" class="titulo-imagem" alt="Patrick Ewing" width="188" height="30"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-ewing.png') }}" class="titulo-imagem" alt="Patrick Ewing" width="188" height="30"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>New York Knicks</b></li>
                     <li>Posição: <b>Pivô</b></li>
@@ -301,9 +211,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-barkley.jpg" class="card-imagem" alt="Charles Barkley" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-barkley.jpg') }}" class="card-imagem" alt="Charles Barkley" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-barkley.png" class="titulo-imagem" alt="Charles Barkley" width="211" height="30"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-barkley.png') }}" class="titulo-imagem" alt="Charles Barkley" width="211" height="30"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>Houston Rockets</b></li>
                     <li>Posição: <b>Ala</b></li>
@@ -317,9 +227,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-johnson.jpg" class="card-imagem" alt="Larry Johnson" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-johnson.jpg') }}" class="card-imagem" alt="Larry Johnson" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-johnson.png" class="titulo-imagem" alt="Larry Johnson" width="198" height="30"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-johnson.png') }}" class="titulo-imagem" alt="Larry Johnson" width="198" height="30"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>New York Knicks</b></li>
                     <li>Posição: <b>Ala</b></li>
@@ -333,9 +243,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-bogues.jpg" class="card-imagem" alt="Muggsy Bogues" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-bogues.jpg') }}" class="card-imagem" alt="Muggsy Bogues" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-bogues.png" class="titulo-imagem" alt="Muggsy Bogues" width="209" height="27"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-bogues.png') }}" class="titulo-imagem" alt="Muggsy Bogues" width="209" height="27"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>Charlotte Hornets</b></li>
                     <li>Posição: <b>Armador</b></li>
@@ -349,9 +259,9 @@
             </div>
             <div class="faixa-item">
               <div class="card card-sj jogador">
-                <img src="img/elenco/jogadores/cp-bradley.jpg" class="card-imagem" alt="Shawn Bradley" width="136" height="136">
+                <img src="{{ url_for('static', filename='img/elenco/jogadores/cp-bradley.jpg') }}" class="card-imagem" alt="Shawn Bradley" width="136" height="136">
                 <div class="card-body">
-                  <h3 class="card-title"><img src="img/elenco/jogadores/ct-bradley.png" class="titulo-imagem" alt="Shawn Bradley" width="202" height="29"></h3>
+                  <h3 class="card-title"><img src="{{ url_for('static', filename='img/elenco/jogadores/ct-bradley.png') }}" class="titulo-imagem" alt="Shawn Bradley" width="202" height="29"></h3>
                   <ul class="list-unstyled mb-0">
                     <li>Time: <b>New Jersey Nets</b></li>
                     <li>Posição: <b>Pivô</b></li>
@@ -381,7 +291,7 @@
             <div class="card card-sj">
               <div class="row g-0">
                 <div class="col-4 text-center pt-3">
-                  <img src="img/elenco/atores/jordan.jpg" alt="Michael Jordan" width="120" height="153">
+                  <img src="{{ url_for('static', filename='img/elenco/atores/jordan.jpg') }}" alt="Michael Jordan" width="120" height="153">
                 </div>
                 <div class="col-8">
                   <div class="card-body">
@@ -402,7 +312,7 @@
             <div class="card card-sj">
               <div class="row g-0">
                 <div class="col-4 text-center pt-3">
-                  <img src="img/elenco/atores/bugs.jpg" alt="Pernalonga" width="120" height="153">
+                  <img src="{{ url_for('static', filename='img/elenco/atores/bugs.jpg') }}" alt="Pernalonga" width="120" height="153">
                 </div>
                 <div class="col-8">
                   <div class="card-body">
@@ -423,7 +333,7 @@
             <div class="card card-sj">
               <div class="row g-0">
                 <div class="col-4 text-center pt-3">
-                  <img src="img/elenco/atores/knight.jpg" alt="Wayne Knight" width="120" height="153">
+                  <img src="{{ url_for('static', filename='img/elenco/atores/knight.jpg') }}" alt="Wayne Knight" width="120" height="153">
                 </div>
                 <div class="col-8">
                   <div class="card-body">
@@ -443,7 +353,7 @@
             <div class="card card-sj">
               <div class="row g-0">
                 <div class="col-4 text-center pt-3">
-                  <img src="img/elenco/atores/randle.jpg" alt="Theresa Randle" width="120" height="153">
+                  <img src="{{ url_for('static', filename='img/elenco/atores/randle.jpg') }}" alt="Theresa Randle" width="120" height="153">
                 </div>
                 <div class="col-8">
                   <div class="card-body">
@@ -463,7 +373,7 @@
             <div class="card card-sj">
               <div class="row g-0">
                 <div class="col-4 text-center pt-3">
-                  <img src="img/elenco/atores/devito.jpg" alt="Danny DeVito" width="120" height="153">
+                  <img src="{{ url_for('static', filename='img/elenco/atores/devito.jpg') }}" alt="Danny DeVito" width="120" height="153">
                 </div>
                 <div class="col-8">
                   <div class="card-body">
@@ -499,7 +409,7 @@
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-5 grade-personagens">
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/nullbig.png" class="card-imagem" alt="O Nerdluck Null" width="208" height="344">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/nullbig.png') }}" class="card-imagem" alt="O Nerdluck Null" width="208" height="344">
               <div class="card-body">
                 <h4 class="card-title">NULL</h4>
                 <p class="card-text">"nervoso, preocupado"</p>
@@ -508,7 +418,7 @@
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/zilchbig.png" class="card-imagem" alt="O Nerdluck Zilch" width="357" height="345">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/zilchbig.png') }}" class="card-imagem" alt="O Nerdluck Zilch" width="357" height="345">
               <div class="card-body">
                 <h4 class="card-title">ZILCH</h4>
                 <p class="card-text">"curvado, peito para dentro"</p>
@@ -517,7 +427,7 @@
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/voidbig.png" class="card-imagem" alt="O Nerdluck Void" width="209" height="362">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/voidbig.png') }}" class="card-imagem" alt="O Nerdluck Void" width="209" height="362">
               <div class="card-body">
                 <h4 class="card-title">VOID</h4>
                 <p class="card-text">"desengonçado, postura boba"</p>
@@ -526,7 +436,7 @@
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/nadabig.png" class="card-imagem" alt="O Nerdluck Nada" width="203" height="283">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/nadabig.png') }}" class="card-imagem" alt="O Nerdluck Nada" width="203" height="283">
               <div class="card-body">
                 <h4 class="card-title">NADA</h4>
                 <p class="card-text">"esperto e animado"</p>
@@ -535,7 +445,7 @@
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/bupkusbig.png" class="card-imagem" alt="O Nerdluck Bupkus" width="262" height="339">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/bupkusbig.png') }}" class="card-imagem" alt="O Nerdluck Bupkus" width="262" height="339">
               <div class="card-body">
                 <h4 class="card-title">BUPKUS</h4>
                 <p class="card-text">"risadinha incontrolável; movimentos rápidos e bruscos"</p>
@@ -548,31 +458,31 @@
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 grade-personagens">
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/nullstarbig.png" class="card-imagem" alt="O Monstar Null" width="360" height="453">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/nullstarbig.png') }}" class="card-imagem" alt="O Monstar Null" width="360" height="453">
               <div class="card-body"><h4 class="card-title mb-0">NULL</h4></div>
             </div>
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/zilchstarbig.png" class="card-imagem" alt="O Monstar Zilch" width="324" height="327">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/zilchstarbig.png') }}" class="card-imagem" alt="O Monstar Zilch" width="324" height="327">
               <div class="card-body"><h4 class="card-title mb-0">ZILCH</h4></div>
             </div>
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/voidstarbig.png" class="card-imagem" alt="O Monstar Void" width="158" height="438">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/voidstarbig.png') }}" class="card-imagem" alt="O Monstar Void" width="158" height="438">
               <div class="card-body"><h4 class="card-title mb-0">VOID</h4></div>
             </div>
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/nadastarbig.png" class="card-imagem" alt="O Monstar Nada" width="396" height="293">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/nadastarbig.png') }}" class="card-imagem" alt="O Monstar Nada" width="396" height="293">
               <div class="card-body"><h4 class="card-title mb-0">NADA</h4></div>
             </div>
           </div>
           <div class="col">
             <div class="card card-sj text-center">
-              <img src="img/elenco/viloes/bupkusstarbig.png" class="card-imagem" alt="O Monstar Bupkus" width="374" height="404">
+              <img src="{{ url_for('static', filename='img/elenco/viloes/bupkusstarbig.png') }}" class="card-imagem" alt="O Monstar Bupkus" width="374" height="404">
               <div class="card-body"><h4 class="card-title mb-0">BUPKUS</h4></div>
             </div>
           </div>
@@ -580,23 +490,11 @@
       </div>
     </section>
 
-  </main>
+{% endblock %}
 
-  <!-- ==================== RODAPÉ (igual em todas as páginas) ==================== -->
-  <footer class="rodape">
-    <!-- Mapa do site: preenchido pelo js/script.js (parte 4) -->
-    <nav id="mapa" class="mapa-rodape" aria-label="Mapa do site"></nav>
-    <p class="mb-2">
-      <a href="https://www.spacejam.com/1996/" target="_blank" rel="noopener">Site original de 1996 <span aria-hidden="true">↗</span></a>
-    </p>
-    <p class="mb-1">SPACE JAM, personagens, nomes e elementos relacionados são marcas registradas da Warner Bros. &copy; 1996.</p>
-    <p class="mb-0">Versão remasterizada feita como trabalho acadêmico de Introdução ao Desenvolvimento Web, sem fins comerciais.</p>
-  </footer>
-
-  <button type="button" class="btn-topo" aria-label="Voltar ao topo">&#9650;</button>
-
+{% block modais %}
   <!-- Janela "Ler a história" (Looney Tunes Bios). Preenchida pelo
-       js/script.js (parte 6) com o card clicado. -->
+       js/script.js ("Ler a história") com o card clicado. -->
   <div class="modal fade janela-sj" id="historia" tabindex="-1" aria-labelledby="historia-titulo" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
@@ -608,10 +506,4 @@
       </div>
     </div>
   </div>
-
-  <!-- Bootstrap 5 (JS) e scripts do site -->
-  <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
-</body>
-
-</html>
+{% endblock %}
