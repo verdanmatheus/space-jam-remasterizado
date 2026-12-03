@@ -784,161 +784,6 @@ img {
   margin: 0.75rem auto 0;
 }
 
-/* Faixa com rolagem lateral (Elenco). Cards numa linha só; o scroll-snap
-   faz a faixa parar no começo de um card. Botões ‹ ›: js/script.js, "Faixas com rolagem lateral". */
-.faixa {
-  position: relative;
-  --faixa-card: 300px;                   /* largura de cada card */
-}
-
-.faixa-jogadores {
-  --faixa-card: 420px;                   /* card de jogador é deitado */
-}
-
-.faixa-trilho {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 0.25rem 0.25rem 1rem;         /* espaço para a barra de rolagem */
-  scrollbar-width: thin;
-  scrollbar-color: var(--cor-borda) transparent;
-}
-
-.faixa-trilho:focus-visible {
-  outline: 2px solid var(--cor-destaque);
-  outline-offset: 4px;
-  border-radius: var(--raio);
-}
-
-.faixa-item {
-  flex: 0 0 min(var(--faixa-card), 85vw);
-  scroll-snap-align: start;
-}
-
-/* Botões ‹ › nas pontas da faixa */
-.faixa-botao {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  translate: 0 -50%;
-  border: 1px solid var(--cor-borda);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: var(--cor-destaque);
-  font-size: 1.8rem;
-  line-height: 1;
-  padding-bottom: 0.2rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s;
-}
-
-.faixa-botao:hover,
-.faixa-botao:focus-visible {
-  border-color: var(--cor-destaque);
-}
-
-.faixa-botao:disabled {
-  visibility: hidden;                    /* no começo ou no fim da faixa, o botão some */
-}
-
-.faixa-botao.anterior { left: -1.25rem; }
-.faixa-botao.proximo  { right: -1.25rem; }
-
-/* No celular a faixa rola com o dedo: sem botões */
-@media (max-width: 767.98px) {
-  .faixa-botao {
-    display: none;
-  }
-}
-
-/* Card de biografia (Looney Tunes): texto resumido em 4 linhas; o botão
-   "Ler a história" mostra o texto todo (js/script.js, "Ler a história") */
-.bio .card-imagem {
-  width: 100%;
-  height: 190px;
-  object-fit: contain;
-}
-
-.bio .card-body {
-  display: flex;
-  flex-direction: column;
-}
-
-.bio .card-subtitle {
-  text-align: center;
-}
-
-.bio .card-text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  overflow: hidden;
-  font-size: var(--texto-pequeno);
-  margin-bottom: 1rem;
-}
-
-.bio .btn {
-  align-self: center;
-}
-
-/* Card de jogador: deitado, com a foto à esquerda e a ficha à direita */
-.jogador {
-  flex-direction: row;
-  align-items: center;
-}
-
-.jogador .card-imagem {
-  flex: none;
-  width: 116px;
-  margin: 0 0 0 1.1rem;
-  border-radius: 50%;
-}
-
-.jogador .card-body {
-  min-width: 0;
-}
-
-.jogador .titulo-imagem {
-  max-width: 100%;
-  height: auto;
-  margin: 0 0 0.6rem;
-}
-
-.jogador ul {
-  font-size: var(--texto-pequeno);
-  line-height: 1.55;
-}
-
-/* Nerdlucks e Monstars: desenhos de proporções diferentes num espaço da
-   mesma altura, para os cards e os nomes ficarem alinhados */
-.grade-personagens .card-imagem {
-  width: 100%;
-  height: 170px;
-  object-fit: contain;
-}
-
-.grade-personagens .card-body {
-  padding-top: 0.75rem;
-}
-
-.grade-personagens .card-text {
-  font-size: var(--texto-pequeno);
-  color: var(--apagado);
-}
-
-/* Imagem com o nome do personagem (ex.: ct-bugs.png) usada como título */
-.card-sj .titulo-imagem {
-  display: block;
-  margin: 0 auto 0.5rem;
-}
-
 .card-sj .card-subtitle {
   color: var(--cor-link);
   font-style: italic;
@@ -1044,38 +889,6 @@ img {
    6. GALERIAS DE FOTOS E LIGHTBOX
    ========================================================================== */
 
-/* Janela "Ler a história": imagem à esquerda, texto em volta */
-.janela-sj .modal-title {
-  font-size: var(--texto-subtitulo);
-  color: var(--ouro);
-}
-
-.historia-corpo {
-  display: flow-root;                    /* a caixa cresce junto com a imagem flutuante */
-}
-
-.historia-imagem {
-  float: left;
-  width: 200px;
-  height: auto;
-  margin: 0 1.25rem 0.75rem 0;
-  border-radius: var(--raio-pequeno);
-}
-
-.historia-corpo .card-subtitle {
-  font-style: italic;
-  color: var(--ouro);
-  margin-bottom: 0.75rem;
-}
-
-@media (max-width: 575.98px) {
-  .historia-imagem {
-    float: none;
-    display: block;
-    margin: 0 auto 1rem;
-  }
-}
-
 /* Miniaturas do mesmo tamanho, recortadas para caber */
 .foto {
   display: block;
@@ -1115,9 +928,8 @@ img {
   padding: 0.5rem;
 }
 
-/* Janelas (modais do Bootstrap): o lightbox e o "Ler a história" */
-#lightbox .modal-content,
-.janela-sj .modal-content {
+/* Janela do lightbox (modal do Bootstrap) */
+#lightbox .modal-content {
   background-color: #000;
   background-image: var(--estrelas);
   background-size: var(--estrelas-tamanho);

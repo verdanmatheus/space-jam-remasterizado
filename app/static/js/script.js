@@ -4,10 +4,8 @@
    1. Lightbox: abre as fotos ampliadas numa janela (modal do Bootstrap)
    2. Botão "voltar ao topo"
    3. Imprimir desenho (livro de colorir da Junior Jam)
-   4. Faixas com rolagem lateral (botões ‹ ›)
-   5. "Ler a história" (Looney Tunes Bios)
-   6. Frases do Filme (sons da Trilha Sonora)
-   7. Títulos animados (letras que piscam em onda)
+   4. Frases do Filme (sons da Trilha Sonora)
+   5. Títulos animados (letras que piscam em onda)
 
    O menu e o mapa do site do rodapé são montados pelo Flask, a partir do
    app/navegacao.py: não precisam de JavaScript.
@@ -70,61 +68,7 @@ document.querySelectorAll('[data-imprimir]').forEach(function (link) {
 });
 
 
-/* 4. FAIXAS COM ROLAGEM LATERAL
-   Os botões ‹ › rolam o trilho quase uma tela para o lado. No começo da
-   faixa o ‹ some; no fim, some o ›. */
-document.querySelectorAll('.faixa').forEach(function (faixa) {
-  const trilho = faixa.querySelector('.faixa-trilho');
-  const anterior = faixa.querySelector('.faixa-botao.anterior');
-  const proximo = faixa.querySelector('.faixa-botao.proximo');
-
-  function atualizarBotoes() {
-    anterior.disabled = trilho.scrollLeft <= 5;
-    proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 5;
-  }
-
-  function rolar(sentido) {
-    trilho.scrollBy({ left: sentido * trilho.clientWidth * 0.9 });
-    setTimeout(atualizarBotoes, 600);    // depois que a rolagem suave termina
-  }
-
-  anterior.addEventListener('click', function () { rolar(-1); });
-  proximo.addEventListener('click', function () { rolar(1); });
-
-  trilho.addEventListener('scroll', atualizarBotoes);
-  window.addEventListener('resize', atualizarBotoes);
-  atualizarBotoes();
-});
-
-
-/* 5. "LER A HISTÓRIA" (Looney Tunes Bios)
-   O botão data-historia copia a imagem, o "No Brasil" e o texto completo do
-   card para a janela #historia. O título vem do alt da imagem-título. */
-const janelaHistoria = document.getElementById('historia');
-
-if (janelaHistoria) {
-  const modalHistoria = new bootstrap.Modal(janelaHistoria);
-  const tituloHistoria = janelaHistoria.querySelector('.modal-title');
-  const corpoHistoria = janelaHistoria.querySelector('.historia-corpo');
-
-  document.querySelectorAll('[data-historia]').forEach(function (botao) {
-    botao.addEventListener('click', function () {
-      const card = botao.closest('.card');
-
-      const imagem = card.querySelector('.card-imagem').cloneNode();
-      imagem.className = 'historia-imagem';
-      const apelido = card.querySelector('.card-subtitle').cloneNode(true);
-      const texto = card.querySelector('.card-text').cloneNode(true);
-
-      tituloHistoria.textContent = card.querySelector('.titulo-imagem').alt;
-      corpoHistoria.replaceChildren(imagem, apelido, texto);
-      modalHistoria.show();
-    });
-  });
-}
-
-
-/* 6. FRASES DO FILME (Trilha Sonora)
+/* 4. FRASES DO FILME (Trilha Sonora)
    Cada botão data-som toca o seu arquivo no player <audio id="player-frases">.
    Tocar outra frase para a anterior; clicar de novo na mesma para. */
 const player = document.getElementById('player-frases');
@@ -159,7 +103,7 @@ if (player) {
 }
 
 
-/* 7. TÍTULOS ANIMADOS
+/* 5. TÍTULOS ANIMADOS
    Cada título com a classe "titulo-animado" é separado em palavras e letras. Quando o
    título aparece na tela, ganha a classe "animando" e o CSS faz as letras piscarem em
    onda uma vez. Sem JavaScript, o título aparece como texto normal, já colorido. */

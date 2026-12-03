@@ -1,0 +1,63 @@
+/* ==========================================================================
+   ELENCO: Looney Tunes, Nerdlucks e Monstars
+   Carregado só na página do Elenco. Looney Tunes, atores e jogadores usam a
+   ficha (.ficha), que fica no style.css porque outras áreas também usam.
+   ========================================================================== */
+
+/* Looney Tunes: uma ficha por personagem, com a biografia inteira. As imagens de 1996 têm
+   formatos diferentes (cartas de pé e deitadas): aparecem inteiras numa moldura quadrada,
+   com a própria imagem desfocada preenchendo o fundo. */
+.ficha-looney {
+  --ficha-foto: 168px;
+}
+
+.looney-foto {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: var(--ficha-foto);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.looney-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.looney-foto-fundo {
+  object-fit: cover;
+  filter: blur(14px) brightness(0.7) saturate(1.2);
+  transform: scale(1.25);                /* esconde a borda clara que o desfoque deixa */
+}
+
+.looney-foto-imagem {
+  padding: 0.5rem;
+  object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+  .ficha-looney {
+    --ficha-foto: 112px;
+  }
+}
+
+/* Nerdlucks e Monstars: desenhos de proporções diferentes num espaço da
+   mesma altura, para os cards e os nomes ficarem alinhados */
+.grade-personagens .card-imagem {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+}
+
+.grade-personagens .card-body {
+  padding-top: 0.75rem;
+}
+
+.grade-personagens .card-text {
+  font-size: var(--texto-pequeno);
+  color: var(--apagado);
+}
