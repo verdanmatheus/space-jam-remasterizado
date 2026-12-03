@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
 
 {% block titulo %}Lunar Tunes | Space Jam{% endblock %}
 {% block descricao %}Lunar Tunes: a trilha sonora de Space Jam (1996).{% endblock %}
 {% block tema %}tema-tunes{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/trilha.css') }}" rel="stylesheet">{% endblock %}
 
 {% block capa %}
   <!-- ==================== CAPA ====================
@@ -10,7 +12,7 @@
        texto e atalhos para as seções desta página. -->
   <header class="capa">
     <div class="container capa-conteudo">
-      <img src="{{ url_for('static', filename='img/home/icone-lunartunes.png') }}" class="capa-planeta" alt="" width="95" height="66">
+      {{ m.imagem('img/home/icone-lunartunes.png', '', 95, 66, 'capa-planeta') }}
       <h1 class="capa-titulo">Trilha Sonora</h1>
       <p class="capa-texto">
         Quando os maiores astros do basquete e os maiores personagens de desenho enfrentam alienígenas, não
@@ -19,8 +21,8 @@
       </p>
       <ul class="subnav capa-atalhos">
         <li><a href="#faixas">As Músicas</a></li>
+        <li><a href="#votacao">Vote na Favorita</a></li>
         <li><a href="#destaques">Artistas em Destaque</a></li>
-        <li><a href="#amostras">Ouça a Trilha</a></li>
         <li><a href="#frases">Frases do Filme</a></li>
       </ul>
     </div>
@@ -29,14 +31,16 @@
 
 {% block conteudo %}
 
-    <!-- ==================== AS MÚSICAS ==================== -->
+    <!-- ==================== AS MÚSICAS ====================
+         A tabela vem do banco (model Musica), a mesma lista da votação. -->
     <section id="faixas" class="secao">
       <div class="container">
-        <h2 class="titulo-texto">Trilha Sonora da Warner Sunset e Atlantic Records</h2>
+        <h2 class="titulo-secao titulo-animado">As Músicas</h2>
+        <p class="intro">A trilha sonora da Warner Sunset e Atlantic Records.</p>
 
         <div class="row g-4 align-items-start">
-          <div class="col-12 col-lg-5 text-center">
-            <img src="{{ url_for('static', filename='img/trilha/poster.jpg') }}" alt="Pôster da trilha sonora de Space Jam com os nomes dos artistas" width="393" height="440" class="img-fluid">
+          <div class="col-12 col-lg-5 text-center acompanha-rolagem">
+            {{ m.imagem('img/trilha/poster.jpg', 'Pôster da trilha sonora de Space Jam com os nomes dos artistas', 393, 440, 'img-fluid') }}
           </div>
           <div class="col-12 col-lg-7">
             <div class="caixa-texto">
@@ -49,52 +53,11 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td>Seal</td><td>Fly Like An Eagle</td></tr>
-                    <tr><td>Coolio</td><td>The Winner</td></tr>
-                    <tr><td>Quad City DJ's</td><td>Space Jam</td></tr>
-                    <tr><td>R. Kelly</td><td>I Believe I Can Fly</td></tr>
-                    <tr><td>B. Real, Busta Rhymes, Coolio, LL Cool J &amp; Method Man</td><td>Hit 'Em High (The Monstars' Anthem)</td></tr>
-                    <tr><td>D'Angelo</td><td>I've Found My Smile Again</td></tr>
-                    <tr><td>Monica</td><td>For You I Will</td></tr>
-                    <tr><td>Salt-N-Pepa</td><td>Upside Down</td></tr>
-                    <tr><td>Robin S.</td><td>Givin' U All That I've Got</td></tr>
-                    <tr><td>Barry White &amp; Chris Rock</td><td>Basketball Jones</td></tr>
-                    <tr><td>All-4-One</td><td>I Turn To You</td></tr>
-                    <tr><td>R. Kelly &amp; Changing Faces feat. Jay-Z</td><td>All Of My Days</td></tr>
-                    <tr><td>Pernalonga (Billy West)</td><td>Buggin'</td></tr>
+                    {% for musica in musicas %}
+                    <tr><td>{{ musica.artista }}</td><td>{{ musica.titulo }}</td></tr>
+                    {% endfor %}
                   </tbody>
                 </table>
-              </div>
-              <div id="amostras" class="amostras-trilha">
-                <h3 class="h5">Sons do filme para ouvir</h3>
-                <p class="amostras-nota">Ouça alguns trechos de áudio de <i>Space Jam</i> sem sair da página. Clique de novo para parar.</p>
-                <audio id="player-frases" preload="none"></audio>
-                <div class="row row-cols-1 row-cols-md-2 g-3">
-                  <div class="col">
-                    <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/updoc.wav') }}" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
-                      <h4>"What's up, Doc?" <span>Pernalonga</span></h4>
-                    </article>
-                  </div>
-                  <div class="col">
-                    <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/weneed.wav') }}" aria-pressed="false" aria-label="Ouvir: We need your help"></button>
-                      <h4>"We need your HEEEEELP!" <span>Pernalonga</span></h4>
-                    </article>
-                  </div>
-                  <div class="col">
-                    <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/huge.wav') }}" aria-pressed="false" aria-label="Ouvir: They're huge"></button>
-                      <h4>"They're HUGE!" <span>Pernalonga</span></h4>
-                    </article>
-                  </div>
-                  <div class="col">
-                    <article class="faixa-audio">
-                      <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/growl.wav') }}" aria-pressed="false" aria-label="Ouvir: rugido dos Monstars"></button>
-                      <h4>Rugido dos Monstars <span>Os Monstars</span></h4>
-                    </article>
-                  </div>
-                </div>
               </div>
             </div>
             <div class="caixa-texto mt-3">
@@ -111,65 +74,77 @@
       </div>
     </section>
 
+    <!-- ==================== VOTAÇÃO ====================
+         Formulário (VotoForm) e placar com os votos já dados. Cada visitante vota uma vez. -->
+    <section id="votacao" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao titulo-animado">Vote na Sua Música Favorita</h2>
+        <p class="intro">
+          Qual faixa da trilha merece o título de melhor? Escolha uma e veja como está a disputa. Cada
+          visitante vota uma vez.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-5 align-self-lg-start acompanha-rolagem">
+            <div class="card card-sj">
+              <div class="card-body p-4">
+                {% if voto_do_visitante %}
+                <h3 class="card-title">Obrigado pelo seu voto!</h3>
+                <p class="mb-0">Sua escolha está marcada no placar ao lado.</p>
+                {% else %}
+                <form method="post" action="{{ url_for('trilha.votar') }}#votacao" class="form-sj" novalidate>
+                  {{ form.hidden_tag() }}
+                  {{ m.campo(form.musica) }}
+                  <button type="submit" class="btn btn-sj">Votar</button>
+                </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="card card-sj">
+              <div class="card-body p-4">
+                <h3 class="card-title">Placar{% if total_votos %} ({{ total_votos }} voto{{ '' if total_votos == 1 else 's' }}){% endif %}</h3>
+                {% if total_votos %}
+                <ol class="placar-voto">
+                  {% for musica, votos, porcentagem in placar %}
+                  <li{% if musica.id == voto_do_visitante %} class="seu-voto"{% endif %}>
+                    <span>{{ musica.titulo }}{% if musica.id == voto_do_visitante %} <small>(seu voto)</small>{% endif %}</span>
+                    <span>{{ votos }} · {{ '%.0f' | format(porcentagem) }}%</span>
+                    <div class="progress" role="progressbar" aria-label="{{ musica.titulo }}" aria-valuenow="{{ '%.0f' | format(porcentagem) }}" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar" style="width: {{ '%.1f' | format(porcentagem) }}%"></div>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ol>
+                {% else %}
+                <p class="mb-0">Ainda não há votos. Seja o primeiro a escolher!</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== ARTISTAS EM DESTAQUE ==================== -->
     <section id="destaques" class="secao">
       <div class="container">
-        <h2 class="titulo-texto">Artistas em Destaque</h2>
+        <h2 class="titulo-secao titulo-animado">Artistas em Destaque</h2>
 
         <div class="row g-4">
+          {% for artista in artistas %}
           <div class="col-12 col-md-6 col-lg-3">
             <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/trilha/sealcover.jpg') }}" class="card-imagem" alt="Capa do single de Seal" width="168" height="168">
+              {{ m.imagem('img/trilha/' ~ artista.capa, artista.alt, 168, 168, 'card-imagem') }}
               <div class="card-body">
-                <h3 class="card-title h5">Seal</h3>
-                <p class="card-subtitle mb-2">"Fly Like An Eagle"</p>
-                <p class="card-text">
-                  Depois do sucesso de "Kiss From a Rose" na trilha de <i>Batman Eternamente</i> (1995), Seal
-                  regravou o clássico da Steve Miller Band. Ele mesmo produziu a faixa, com D'Angelo nos
-                  teclados.
-                </p>
+                <h3 class="card-title h5">{{ artista.nome }}</h3>
+                <p class="card-subtitle mb-2">"{{ artista.musica }}"</p>
+                <p class="card-text">{{ artista.texto | safe }}</p>
               </div>
             </div>
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/trilha/quadcover.jpg') }}" class="card-imagem" alt="Capa do single de Quad City DJ's" width="168" height="168">
-              <div class="card-body">
-                <h3 class="card-title h5">Quad City DJ's</h3>
-                <p class="card-subtitle mb-2">"Space Jam"</p>
-                <p class="card-text">
-                  A dupla Nathaniel "C.C. Lemonhead" Orange e Johnny "Jay Ski" McGowan, dos sucessos
-                  "Whoot (There It Is)" e "C'mon N' Ride It (The Train)", fez a música-tema do filme.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/trilha/rkellycover.jpg') }}" class="card-imagem" alt="Capa do single de R. Kelly" width="168" height="168">
-              <div class="card-body">
-                <h3 class="card-title h5">R. Kelly</h3>
-                <p class="card-subtitle mb-2">"I Believe I Can Fly"</p>
-                <p class="card-text">
-                  Convidado pessoalmente por Michael Jordan para criar o primeiro single da trilha, que virou
-                  a música mais lembrada do filme.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/trilha/all4one.jpg') }}" class="card-imagem" alt="Capa do single de All-4-One" width="168" height="168">
-              <div class="card-body">
-                <h3 class="card-title h5">All-4-One</h3>
-                <p class="card-subtitle mb-2">"I Turn To You"</p>
-                <p class="card-text">
-                  Composta por Diane Warren e produzida por Jimmy Jam &amp; Terry Lewis. O grupo estourou em
-                  1994 com "I Swear", o single mais vendido daquele ano.
-                </p>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -180,161 +155,26 @@
          (js/script.js, "Frases do Filme"). -->
     <section id="frases" class="secao">
       <div class="container">
-        <h2 class="titulo-texto">Frases do Filme</h2>
+        <h2 class="titulo-secao titulo-animado">Frases do Filme</h2>
         <p class="intro">
           Os sons que o site de 1996 oferecia para baixar, agora direto na página. Clique para ouvir;
           clique de novo para parar.
         </p>
 
+        <audio id="player-frases" preload="none"></audio>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 frases">
+          {% for arquivo, texto, traducao, quem in frases %}
           <div class="col">
             <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/updoc.wav') }}" aria-pressed="false" aria-label="Ouvir: What's up, Doc?"></button>
+              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/' ~ arquivo) }}" aria-pressed="false" aria-label="Ouvir: {{ texto }}"></button>
               <p>
-                <span class="frase-texto">"What's up, Doc?"</span>
-                <span class="frase-traducao">O que é que há, velhinho?</span>
-                <span class="frase-quem">Pernalonga</span>
+                <span class="frase-texto">{% if traducao %}"{{ texto }}"{% else %}{{ texto }}{% endif %}</span>
+                {% if traducao %}<span class="frase-traducao">{{ traducao }}</span>{% endif %}
+                <span class="frase-quem">{{ quem }}</span>
               </p>
             </div>
           </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/care.wav') }}" aria-pressed="false" aria-label="Ouvir: What do we care?"></button>
-              <p>
-                <span class="frase-texto">"What do we care?"</span>
-                <span class="frase-traducao">E a gente com isso?</span>
-                <span class="frase-quem">Pernalonga</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/easter.wav') }}" aria-pressed="false" aria-label="Ouvir: You were expecting maybe the Easter Bunny?"></button>
-              <p>
-                <span class="frase-texto">"You were expecting maybe the Easter Bunny?"</span>
-                <span class="frase-traducao">Estava esperando o Coelhinho da Páscoa?</span>
-                <span class="frase-quem">Pernalonga</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/explanation.wav') }}" aria-pressed="false" aria-label="Ouvir: Pernalonga explica a situação"></button>
-              <p>
-                <span class="frase-texto">Pernalonga explica a situação</span>
-                <span class="frase-quem">Pernalonga</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/weneed.wav') }}" aria-pressed="false" aria-label="Ouvir: We need your HEEEEELP!"></button>
-              <p>
-                <span class="frase-texto">"We need your HEEEEELP!"</span>
-                <span class="frase-traducao">Precisamos da sua AJUUUUDA!</span>
-                <span class="frase-quem">Pernalonga</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/huge.wav') }}" aria-pressed="false" aria-label="Ouvir: They're HUGE!"></button>
-              <p>
-                <span class="frase-texto">"They're HUGE!"</span>
-                <span class="frase-traducao">Eles são ENORMES!</span>
-                <span class="frase-quem">Pernalonga</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/looney.wav') }}" aria-pressed="false" aria-label="Ouvir: Correction! We're Looney Tunes!..."></button>
-              <p>
-                <span class="frase-texto">"Correction! We're Looney Tunes!..."</span>
-                <span class="frase-traducao">Correção! Nós somos Looney Tunes!...</span>
-                <span class="frase-quem">Looney Tunes</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/nuts.wav') }}" aria-pressed="false" aria-label="Ouvir: You guys are nuts."></button>
-              <p>
-                <span class="frase-texto">"You guys are nuts."</span>
-                <span class="frase-traducao">Vocês são malucos.</span>
-                <span class="frase-quem">Michael Jordan</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/goingon.wav') }}" aria-pressed="false" aria-label="Ouvir: What's going on here?"></button>
-              <p>
-                <span class="frase-texto">"What's going on here?"</span>
-                <span class="frase-traducao">O que está acontecendo aqui?</span>
-                <span class="frase-quem">Michael Jordan</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/smile.wav') }}" aria-pressed="false" aria-label="Ouvir: Smile, okay?"></button>
-              <p>
-                <span class="frase-texto">"Smile, okay?"</span>
-                <span class="frase-traducao">Sorria, tá?</span>
-                <span class="frase-quem">Stan Podolak</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/taking.wav') }}" aria-pressed="false" aria-label="Ouvir: We are taking you to our theme park in outer space..."></button>
-              <p>
-                <span class="frase-texto">"We are taking you to our theme park in outer space..."</span>
-                <span class="frase-traducao">Vamos levar vocês para o nosso parque no espaço...</span>
-                <span class="frase-quem">Nerdlucks</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/slaves.wav') }}" aria-pressed="false" aria-label="Ouvir: You will be our slaves."></button>
-              <p>
-                <span class="frase-texto">"You will be our slaves."</span>
-                <span class="frase-traducao">Vocês serão nossos escravos.</span>
-                <span class="frase-quem">Nerdlucks</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/muscle.wav') }}" aria-pressed="false" aria-label="Ouvir: Don't move a muscle!"></button>
-              <p>
-                <span class="frase-texto">"Don't move a muscle!"</span>
-                <span class="frase-traducao">Ninguém se mexe!</span>
-                <span class="frase-quem">Nerdlucks</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/lookingat.wav') }}" aria-pressed="false" aria-label="Ouvir: What are you lookin' at?"></button>
-              <p>
-                <span class="frase-texto">"What are you lookin' at?"</span>
-                <span class="frase-traducao">Tá olhando o quê?</span>
-                <span class="frase-quem">Monstars</span>
-              </p>
-            </div>
-          </div>
-          <div class="col">
-            <div class="frase">
-              <button type="button" class="botao-som" data-som="{{ url_for('static', filename='audio/growl.wav') }}" aria-pressed="false" aria-label="Ouvir: Rugido dos Monstars"></button>
-              <p>
-                <span class="frase-texto">Rugido dos Monstars</span>
-                <span class="frase-quem">Monstars</span>
-              </p>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </div>
     </section>

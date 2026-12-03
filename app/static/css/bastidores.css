@@ -1,0 +1,140 @@
+/* ==========================================================================
+   BASTIDORES: esboços, passo a passo da animação e imagens do set
+   Carregado só na página dos Bastidores. As notas técnicas usam a ficha
+   (.ficha), que fica no style.css porque outras áreas também usam.
+   ========================================================================== */
+
+/* Frase no topo de cada aba */
+.legenda-aba {
+  max-width: var(--largura-leitura);
+  margin: 0 auto 1.25rem;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.legenda-aba b {
+  color: var(--cor-destaque);
+}
+
+/* Esboços em papel azulado, e não em branco puro, que gritava no azul-marinho.
+   O "multiply" mistura o branco do desenho com a cor do papel. */
+.tema-behind .foto.desenho {
+  background: #e4e8f4;
+}
+
+.tema-behind .foto.desenho img {
+  mix-blend-mode: multiply;
+}
+
+/* Passo a passo (Esboços da Animação): uma grade com espaço entre os passos.
+   O número ("1.", "2."...) é colocado pelo CSS (counter). */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+@media (min-width: 768px) {
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.passos li {
+  padding: 0.8rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-card);
+  counter-increment: passo;
+}
+
+.passos .foto.desenho img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio-pequeno);
+}
+
+.passo-texto {
+  margin: 0.6rem 0 0;
+  font-size: var(--texto-pequeno);
+  line-height: 1.5;
+}
+
+.passo-texto::before {
+  content: counter(passo) ". ";
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+/* Imagens do set: a miniatura com um botão ▶ por cima e o título embaixo. As miniaturas
+   de 1996 são pequenas (100 x 75): aparecem no máximo a 160 px, para não borrar. */
+.video-bastidor {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.video-bastidor:hover,
+.video-bastidor:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+.video-capa {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 160px;
+}
+
+.video-capa img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio-pequeno);
+}
+
+/* O botão ▶ no meio da miniatura */
+.video-capa::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding-left: 0.15rem;               /* o triângulo parece centralizado */
+  border: 2px solid var(--cor-destaque);
+  border-radius: 50%;
+  background: rgba(0, 0, 20, 0.65);
+  color: var(--cor-destaque);
+  translate: -50% -50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.video-bastidor:hover .video-capa::after,
+.video-bastidor:focus-visible .video-capa::after {
+  background: var(--cor-destaque);
+  color: #000a30;
+}
+
+.video-titulo {
+  font-family: var(--fonte-titulo);
+  line-height: 1.3;
+}

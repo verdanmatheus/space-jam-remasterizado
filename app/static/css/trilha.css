@@ -1,0 +1,107 @@
+/* ==========================================================================
+   TRILHA SONORA: músicas, votação e frases do filme
+   Carregado só na página da Trilha.
+   ========================================================================== */
+
+/* Frases do Filme (Trilha Sonora): botão redondo ▶ ao lado da frase.
+   Tocando, o botão ganha a classe "tocando" (js/script.js, "Frases do Filme"). */
+.frase {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-card);
+}
+
+.frase p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.frase-texto,
+.frase-traducao,
+.frase-quem {
+  display: block;
+}
+
+.frase-texto {
+  font-family: var(--fonte-titulo);
+}
+
+.frase-traducao,
+.frase-quem {
+  font-size: var(--texto-pequeno);
+  color: var(--apagado);
+}
+
+.frase-quem {
+  color: var(--cor-destaque);
+}
+
+.botao-som {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-destaque);
+  font-size: 1rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.botao-som::before {
+  content: "▶";
+}
+
+.botao-som.tocando::before {
+  content: "■";
+}
+
+.botao-som:hover,
+.botao-som:focus-visible,
+.botao-som.tocando {
+  background: var(--cor-destaque);
+  color: #000;
+}
+
+/* Na tela larga, o pôster e o formulário de voto acompanham a rolagem ao lado das
+   listas compridas, em vez de deixar um vazio embaixo deles */
+@media (min-width: 992px) {
+  .acompanha-rolagem {
+    position: sticky;
+    top: calc(var(--altura-menu) + 1rem);
+  }
+}
+
+/* Placar: uma linha por música, com o nome, os votos e uma barra */
+.placar-voto {
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  font-size: var(--texto-pequeno);
+}
+
+.placar-voto li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.75rem;
+}
+
+/* As variáveis ficam no próprio .progress: é lá que o Bootstrap as define */
+.placar-voto .progress {
+  --bs-progress-bg: rgba(255, 255, 255, 0.14);
+  --bs-progress-bar-bg: var(--cor-destaque);
+  --bs-progress-height: 0.55rem;
+  grid-column: 1 / -1;
+}
+
+.placar-voto .seu-voto {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
