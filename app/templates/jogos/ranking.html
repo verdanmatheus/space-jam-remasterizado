@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
+
+{% block titulo %}Ranking do quiz | Space Jam{% endblock %}
+{% block descricao %}Os 10 melhores resultados do quiz dos Looney Tunes de Space Jam (1996).{% endblock %}
+{% block tema %}tema-junior{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/jogos.css') }}" rel="stylesheet">{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container">
+        <p class="migalhas"><a href="{{ url_for('jogos.index') }}#quiz">&larr; Jogos</a></p>
+        <h1 class="titulo-secao titulo-animado">Ranking do Quiz</h1>
+        <p class="intro">Os 10 melhores resultados. Em caso de empate, vence quem jogou primeiro.</p>
+
+        <div class="caixa-texto">
+          {% if melhores %}
+          <div class="table-responsive">
+            <table class="table table-sj table-striped align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Acertos</th>
+                  <th scope="col">Data</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in melhores %}
+                <tr{% if loop.index <= 3 %} class="podio podio-{{ loop.index }}"{% endif %}>
+                  <td><span class="posicao">{{ loop.index }}</span></td>
+                  <td>{{ r.nome }}</td>
+                  <td>{{ r.acertos }} de {{ r.total }}</td>
+                  <td>{{ r.criado_em | data }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="mb-0 text-center">Ninguém jogou ainda. Seja o primeiro!</p>
+          {% endif %}
+        </div>
+
+        <p class="text-center mt-4">
+          <a href="{{ url_for('jogos.quiz') }}" class="btn btn-sj btn-lg">Jogar o quiz</a>
+        </p>
+      </div>
+    </section>
+{% endblock %}

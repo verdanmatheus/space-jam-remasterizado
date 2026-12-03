@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
+
+{% block titulo %}Resultado do quiz | Space Jam{% endblock %}
+{% block descricao %}Resultado do quiz dos Looney Tunes de Space Jam (1996), com a correção de cada pergunta.{% endblock %}
+{% block tema %}tema-junior{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/jogos.css') }}" rel="stylesheet">{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container">
+        <p class="migalhas"><a href="{{ url_for('jogos.index') }}#quiz">&larr; Jogos</a></p>
+
+        <div class="card card-sj jogo mb-4">
+          <div class="card-body p-4 text-center">
+            <p class="nota-quiz" aria-hidden="true"><span>{{ resultado.acertos }}</span>/{{ resultado.total }}</p>
+            <h1 class="jogo-pergunta">{{ resultado.nome }}, você acertou {{ resultado.acertos }} de {{ resultado.total }}!</h1>
+            {% if resultado.acertos == resultado.total %}
+            <p class="mb-3">Perfeito! Você é um verdadeiro Looney Tune!</p>
+            {% elif resultado.acertos * 2 >= resultado.total %}
+            <p class="mb-3">Muito bem! O Pernalonga ficaria orgulhoso.</p>
+            {% else %}
+            <p class="mb-3">Continue treinando: assista mais desenhos!</p>
+            {% endif %}
+            <a href="{{ url_for('jogos.quiz') }}" class="btn btn-sj btn-lg">Jogar de novo</a>
+            <a href="{{ url_for('jogos.ranking') }}" class="btn btn-sj btn-sm ms-2">Ver o ranking</a>
+          </div>
+        </div>
+
+        <h2 class="titulo-texto">Correção</h2>
+        {% for pergunta in perguntas %}
+        {% set escolhida = resultado.respostas.get(pergunta.id | string) %}
+        <div class="card card-sj jogo pergunta mb-4">
+          <div class="card-body p-4">
+            <p class="jogo-progresso">Pergunta {{ loop.index }} de {{ loop.length }}</p>
+            <h3 class="jogo-pergunta mb-3">{{ pergunta.enunciado }}</h3>
+            <div class="d-grid gap-2">
+              {% for alternativa in pergunta.alternativas %}
+              <div class="opcao-quiz{% if alternativa.correta %} certa{% elif alternativa.id == escolhida %} errada{% endif %}">
+                <img src="{{ url_for('static', filename='img/jogos/quiz/' ~ 'abcd'[loop.index0] ~ '.png') }}" alt="{{ 'abcd'[loop.index0] | upper }}" width="21" height="21">
+                <span>{{ alternativa.texto }}</span>
+                {% if alternativa.id == escolhida %}<span class="sua-resposta">sua resposta</span>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            <p class="mt-3 mb-0">{{ pergunta.explicacao }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
+
+{% block titulo %}Quiz dos Looney Tunes | Space Jam{% endblock %}
+{% block descricao %}Quiz de curiosidades sobre os Looney Tunes e Space Jam (1996), com ranking dos melhores.{% endblock %}
+{% block tema %}tema-junior{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/jogos.css') }}" rel="stylesheet">{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container">
+        <p class="migalhas"><a href="{{ url_for('jogos.index') }}#quiz">&larr; Jogos</a></p>
+        <h1 class="titulo-secao titulo-animado">Quiz de Curiosidades</h1>
+        <p class="intro">
+          Responda às {{ perguntas | length }} perguntas e descubra quantas acertou. Escreva o seu nome
+          para entrar no <a href="{{ url_for('jogos.ranking') }}">ranking</a>.
+        </p>
+
+        <form method="post" class="form-sj quiz-form" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="card card-sj jogo mb-4">
+            <div class="card-body p-4">
+              {{ m.campo(form.nome, maxlength=40, autocomplete="nickname") }}
+            </div>
+          </div>
+
+          {% for pergunta in perguntas %}
+          {% set campo = form['pergunta_' ~ pergunta.id] %}
+          <fieldset class="card card-sj jogo pergunta mb-4">
+            <div class="card-body p-4">
+              <p class="jogo-progresso">Pergunta {{ loop.index }} de {{ loop.length }}</p>
+              <legend class="jogo-pergunta mb-3">{{ pergunta.enunciado }}</legend>
+              <div class="d-grid gap-2{% if campo.errors %} is-invalid{% endif %}">
+                {% for opcao in campo %}
+                <label class="alternativa" for="{{ opcao.id }}">
+                  {{ opcao(class_="form-check-input") }}
+                  <img src="{{ url_for('static', filename='img/jogos/quiz/' ~ letras[loop.index0] ~ '.png') }}" alt="{{ letras[loop.index0] | upper }}" width="21" height="21">
+                  <span>{{ opcao.label.text }}</span>
+                </label>
+                {% endfor %}
+              </div>
+              {% for erro in campo.errors %}
+              <div class="invalid-feedback">{{ erro }}</div>
+              {% endfor %}
+            </div>
+          </fieldset>
+          {% endfor %}
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-sj btn-lg">Ver o resultado</button>
+          </div>
+        </form>
+      </div>
+    </section>
+{% endblock %}

@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
 
 {% block titulo %}Junior Jam | Space Jam{% endblock %}
 {% block descricao %}Junior Jam: quiz, jogo dos Monstars, dicas de basquete e livro de colorir de Space Jam (1996).{% endblock %}
 {% block tema %}tema-junior{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/jogos.css') }}" rel="stylesheet">{% endblock %}
 
 {% block capa %}
   <!-- ==================== CAPA ====================
@@ -10,7 +12,7 @@
        texto e atalhos para as seções desta página. -->
   <header class="capa">
     <div class="container capa-conteudo">
-      <img src="{{ url_for('static', filename='img/home/icone-junior.png') }}" class="capa-planeta" alt="" width="45" height="46">
+      {{ m.imagem('img/home/icone-junior.png', '', 45, 46, 'capa-planeta') }}
       <h1 class="capa-titulo">Jogos</h1>
       <p class="capa-texto">
         Criançada! Muita diversão espera por vocês na Terra dos Looney Tunes: jogue o quiz, descubra
@@ -21,7 +23,6 @@
         <li><a href="#monstars">Match the Monstars</a></li>
         <li><a href="#dicas">Dicas de Basquete</a></li>
         <li><a href="#colorir">Livro de Colorir</a></li>
-        <li><a href="#fotos">Coisas Legais para Ver</a></li>
       </ul>
     </div>
   </header>
@@ -30,8 +31,9 @@
 {% block conteudo %}
 
     <!-- ==================== QUIZ ====================
-         Preenchido pelo js/jogos.js (perguntas na lista PERGUNTAS). -->
-    <section id="quiz" class="secao" data-pasta-imagens="{{ url_for('static', filename='img/jogos/quiz/') }}">
+         O quiz tem página própria (/jogos/quiz): as perguntas ficam no banco e a
+         correção é feita no servidor. Aqui fica a porta de entrada. -->
+    <section id="quiz" class="secao">
       <div class="container">
         <h2 class="titulo-secao titulo-animado">Quiz de Curiosidades</h2>
         <p class="intro">
@@ -41,15 +43,10 @@
         </p>
 
         <div class="card card-sj jogo">
-          <div class="card-body p-4">
-            <p class="jogo-progresso">Pergunta <span id="quiz-numero">1</span> de <span id="quiz-total">6</span></p>
-            <h3 id="quiz-pergunta" class="jogo-pergunta mb-3">Carregando...</h3>
-            <div id="quiz-opcoes" class="d-grid gap-2"></div>
-            <div id="quiz-feedback" class="jogo-feedback" aria-live="polite"></div>
-            <div class="text-center">
-              <button type="button" id="quiz-proxima" class="btn btn-sj btn-lg d-none">Próxima pergunta</button>
-            </div>
-            <noscript><p class="mt-3">Ative o JavaScript no navegador para jogar.</p></noscript>
+          <div class="card-body p-4 text-center">
+            <p class="mb-3">Responda às perguntas, descubra quantas acertou e entre no ranking dos melhores.</p>
+            <a href="{{ url_for('jogos.quiz') }}" class="btn btn-sj btn-lg">Jogar o quiz</a>
+            <a href="{{ url_for('jogos.ranking') }}" class="btn btn-sj btn-sm ms-2">Ver o ranking</a>
           </div>
         </div>
       </div>
@@ -82,26 +79,12 @@
             </div>
 
             <div id="match-opcoes" class="d-flex flex-wrap justify-content-center align-items-end gap-2">
-              <button type="button" class="btn-monstar" data-monstar="null">
-                <img src="{{ url_for('static', filename='img/jogos/monstars/nullstar.png') }}" alt="Monstar Null" width="117" height="144">
-                <span>Null</span>
+              {% for nome, arquivo, largura, altura in monstars %}
+              <button type="button" class="btn-monstar" data-monstar="{{ nome }}">
+                {{ m.imagem('img/jogos/monstars/' ~ arquivo, 'Monstar ' ~ nome | capitalize, largura, altura) }}
+                <span>{{ nome | capitalize }}</span>
               </button>
-              <button type="button" class="btn-monstar" data-monstar="zilch">
-                <img src="{{ url_for('static', filename='img/jogos/monstars/zilchstar.png') }}" alt="Monstar Zilch" width="140" height="144">
-                <span>Zilch</span>
-              </button>
-              <button type="button" class="btn-monstar" data-monstar="void">
-                <img src="{{ url_for('static', filename='img/jogos/monstars/voidstar.png') }}" alt="Monstar Void" width="60" height="144">
-                <span>Void</span>
-              </button>
-              <button type="button" class="btn-monstar" data-monstar="nada">
-                <img src="{{ url_for('static', filename='img/jogos/monstars/nadastar.png') }}" alt="Monstar Nada" width="195" height="144">
-                <span>Nada</span>
-              </button>
-              <button type="button" class="btn-monstar" data-monstar="bupkus">
-                <img src="{{ url_for('static', filename='img/jogos/monstars/bupkustar.png') }}" alt="Monstar Bupkus" width="131" height="144">
-                <span>Bupkus</span>
-              </button>
+              {% endfor %}
             </div>
 
             <div id="match-feedback" class="jogo-feedback" aria-live="polite"></div>
@@ -124,17 +107,10 @@
         </p>
 
         <div class="caixa-texto">
-          <ol class="mb-3">
-            <li class="mb-2">Sempre aqueça antes dos jogos: alongue-se e faça exercícios leves.</li>
-            <li class="mb-2">Treine o drible com as duas mãos. Coloque 4 ou 5 cones a mais ou menos 1,2 m um do outro e drible em zigue-zague, trocando de mão a cada cone. Comece devagar e vá aumentando a velocidade.</li>
-            <li class="mb-2">Mantenha a cabeça erguida ao driblar. Quem dribla sem olhar para a bola encontra um companheiro livre com mais facilidade.</li>
-            <li class="mb-2">Na defesa, deslize de um lado para o outro para marcar o adversário. Não cruze as pernas.</li>
-            <li class="mb-2">Ao driblar, mantenha a outra mão levantada: isso ajuda no equilíbrio e facilita trocar de mão.</li>
-            <li class="mb-2">Na defesa, mantenha os joelhos e as costas levemente dobrados.</li>
-            <li class="mb-2">Proteja a bola deixando o corpo entre ela e o defensor, com o braço livre levantado.</li>
-            <li class="mb-2">Treine bandejas dos dois lados da cesta. Pela direita, arremesse com a mão direita e salte com o pé esquerdo; pela esquerda, faça o contrário.</li>
-            <li class="mb-2">Na defesa, fique na ponta dos pés. Assim você reage mais rápido quando o adversário muda de direção.</li>
-            <li>Na defesa, fique um passo atrás do adversário. Assim dá para ajustar a posição rapidinho.</li>
+          <ol class="lista-dicas">
+            {% for dica in dicas %}
+            <li>{{ dica }}</li>
+            {% endfor %}
           </ol>
           <p class="small mb-0">
             <i>Dicas de Jesse R. Williams, técnico e líder comunitário ligado à National Pro-Am City Leagues
@@ -146,7 +122,7 @@
 
     <!-- ==================== LIVRO DE COLORIR ====================
          Uma aba por semana, 4 desenhos em cada (como no site de 1996).
-         "Imprimir" abre o desenho e chama a impressão (js/script.js). -->
+         "Imprimir" abre o desenho e chama a impressão (js/script.js, "Imprimir desenho"). -->
     <section id="colorir" class="secao">
       <div class="container">
         <h2 class="titulo-secao titulo-animado">Livro de Colorir</h2>
@@ -157,222 +133,35 @@
         </p>
 
         <ul class="nav nav-pills nav-pills-sj" role="tablist">
+          {% for semana in semanas %}
           <li class="nav-item" role="presentation">
-            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#colorir-semana1" type="button" role="tab">Semana 1</button>
+            <button class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="pill" data-bs-target="#colorir-semana{{ semana }}" type="button" role="tab">Semana {{ semana }}</button>
           </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#colorir-semana2" type="button" role="tab">Semana 2</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#colorir-semana3" type="button" role="tab">Semana 3</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#colorir-semana4" type="button" role="tab">Semana 4</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#colorir-semana5" type="button" role="tab">Semana 5</button>
-          </li>
+          {% endfor %}
         </ul>
 
         <div class="tab-content conteudo-estreito">
-          <div class="tab-pane fade show active" id="colorir-semana1" role="tabpanel">
+          {% for semana in semanas %}
+          <div class="tab-pane fade{% if loop.first %} show active{% endif %}" id="colorir-semana{{ semana }}" role="tabpanel">
             <div class="row row-cols-2 row-cols-md-4 g-3">
+              {% for desenho in desenhos %}
+              {% set numero = (semana - 1) * desenhos | length + desenho %}
+              {% set arquivo = 'img/jogos/colorir/semana' ~ semana ~ '-' ~ desenho ~ '.png' %}
               <div class="col">
                 <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-1.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana1-1.png') }}" alt="Desenho para colorir 1" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-1.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 1">Imprimir</a>
+                  {{ m.foto(arquivo, 'Desenho para colorir ' ~ numero, desenho=true) }}
+                  <a href="{{ url_for('static', filename=arquivo) }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho {{ numero }}">Imprimir</a>
                 </div>
               </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-2.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana1-2.png') }}" alt="Desenho para colorir 2" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-2.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 2">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-3.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana1-3.png') }}" alt="Desenho para colorir 3" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-3.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 3">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-4.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana1-4.png') }}" alt="Desenho para colorir 4" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana1-4.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 4">Imprimir</a>
-                </div>
-              </div>
+              {% endfor %}
             </div>
           </div>
-          <div class="tab-pane fade" id="colorir-semana2" role="tabpanel">
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-1.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana2-1.png') }}" alt="Desenho para colorir 5" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-1.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 5">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-2.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana2-2.png') }}" alt="Desenho para colorir 6" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-2.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 6">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-3.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana2-3.png') }}" alt="Desenho para colorir 7" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-3.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 7">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-4.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana2-4.png') }}" alt="Desenho para colorir 8" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana2-4.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 8">Imprimir</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tab-pane fade" id="colorir-semana3" role="tabpanel">
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-1.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana3-1.png') }}" alt="Desenho para colorir 9" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-1.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 9">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-2.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana3-2.png') }}" alt="Desenho para colorir 10" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-2.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 10">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-3.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana3-3.png') }}" alt="Desenho para colorir 11" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-3.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 11">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-4.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana3-4.png') }}" alt="Desenho para colorir 12" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana3-4.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 12">Imprimir</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tab-pane fade" id="colorir-semana4" role="tabpanel">
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-1.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana4-1.png') }}" alt="Desenho para colorir 13" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-1.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 13">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-2.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana4-2.png') }}" alt="Desenho para colorir 14" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-2.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 14">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-3.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana4-3.png') }}" alt="Desenho para colorir 15" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-3.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 15">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-4.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana4-4.png') }}" alt="Desenho para colorir 16" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana4-4.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 16">Imprimir</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tab-pane fade" id="colorir-semana5" role="tabpanel">
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-1.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana5-1.png') }}" alt="Desenho para colorir 17" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-1.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 17">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-2.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana5-2.png') }}" alt="Desenho para colorir 18" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-2.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 18">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-3.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana5-3.png') }}" alt="Desenho para colorir 19" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-3.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 19">Imprimir</a>
-                </div>
-              </div>
-              <div class="col">
-                <div class="desenho-colorir">
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-4.png') }}" class="foto desenho" data-lightbox><img src="{{ url_for('static', filename='img/jogos/colorir/semana5-4.png') }}" alt="Desenho para colorir 20" loading="lazy"></a>
-                  <a href="{{ url_for('static', filename='img/jogos/colorir/semana5-4.png') }}" class="btn btn-sj btn-sm botao-imprimir" target="_blank" data-imprimir aria-label="Imprimir o desenho 20">Imprimir</a>
-                </div>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </div>
     </section>
 
     <!-- ==================== COISAS LEGAIS PARA VER ==================== -->
-    <section id="fotos" class="secao">
-      <div class="container">
-        <h2 class="titulo-secao titulo-animado">Coisas Legais para Ver</h2>
-        <p class="intro">
-          Confira estas fotos legais de <b>Space Jam</b>. Clique para ampliar. <i>Fotos de Bruce Talamon.</i>
-        </p>
-
-        <!-- Álbum de polaroides: a legenda repete o alt; a inclinação vem do CSS -->
-        <div class="album">
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns1.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns1.jpg') }}" alt="Piu-Piu dança twist com Void, o Monstar." loading="lazy"></a>
-            <figcaption>Piu-Piu dança twist com Void, o Monstar.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns2.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns2.jpg') }}" alt="Pernalonga acena de dentro do ouvido de Michael Jordan." loading="lazy"></a>
-            <figcaption>Pernalonga acena de dentro do ouvido de Michael Jordan.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns3.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns3.jpg') }}" alt="Patolino dá o seu selo de aprovação." loading="lazy"></a>
-            <figcaption>Patolino dá o seu selo de aprovação.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns4.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns4.jpg') }}" alt="Um Monstar leva um banho de tinta." loading="lazy"></a>
-            <figcaption>Um Monstar leva um banho de tinta.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns5.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns5.jpg') }}" alt="Os ameaçadores Monstars." loading="lazy"></a>
-            <figcaption>Os ameaçadores Monstars.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns6.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns6.jpg') }}" alt="Void coça as costas." loading="lazy"></a>
-            <figcaption>Void coça as costas.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns7.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns7.jpg') }}" alt="Bupkus, o Monstar." loading="lazy"></a>
-            <figcaption>Bupkus, o Monstar.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns8.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns8.jpg') }}" alt="Zilch, o Nerdluck, encara o Eufrazino." loading="lazy"></a>
-            <figcaption>Zilch, o Nerdluck, encara o Eufrazino.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns9.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns9.jpg') }}" alt="Um Monstar na quadra." loading="lazy"></a>
-            <figcaption>Um Monstar na quadra.</figcaption>
-          </figure>
-          <figure class="polaroide">
-            <a href="{{ url_for('static', filename='img/jogos/fotos/ns10.jpg') }}" data-lightbox><img src="{{ url_for('static', filename='img/jogos/fotos/ns10.jpg') }}" alt="Piu-Piu ajuda o Tune Squad." loading="lazy"></a>
-            <figcaption>Piu-Piu ajuda o Tune Squad.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
 {% endblock %}
 
 {% block modais %}
