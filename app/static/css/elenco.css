@@ -45,6 +45,19 @@
   }
 }
 
+/* Quantos fãs escolheram o personagem no Mural */
+.fas-looney {
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+  color: var(--cor-link);
+  text-decoration: none;
+}
+
+.fas-looney:hover,
+.fas-looney:focus-visible {
+  text-decoration: underline;
+}
+
 /* Nerdlucks e Monstars: desenhos de proporções diferentes num espaço da
    mesma altura, para os cards e os nomes ficarem alinhados */
 .grade-personagens .card-imagem {

@@ -55,7 +55,9 @@
               <div class="card-body">
                 <h3 class="card-title h4">{{ p.nome_original }}</h3>
                 <p class="card-subtitle mb-2">{{ p.subtitulo }}</p>
-                <p class="card-text mb-0">{{ p.biografia | safe }}</p>
+                <p class="card-text">{{ p.biografia | safe }}</p>
+                {% set n = fas.get(p.id, 0) %}
+                <a class="fas-looney" href="{{ url_for('mural.index') }}#escrever">♥ {% if n %}{{ n }} {{ 'fã' if n == 1 else 'fãs' }} no Mural{% else %}Seja o primeiro fã no Mural{% endif %}</a>
               </div>
             </article>
           </div>
