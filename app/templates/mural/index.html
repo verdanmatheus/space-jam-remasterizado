@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
+
+{% block titulo %}Mural dos Fãs | Space Jam{% endblock %}
+{% block descricao %}Mural dos Fãs: deixe um recado e escolha o seu Looney Tune favorito de Space Jam (1996).{% endblock %}
+{% block tema %}tema-jamcentral{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/mural.css') }}" rel="stylesheet">{% endblock %}
+
+{% block capa %}
+  <!-- ==================== CAPA ====================
+       Céu estrelado (css/mural.css), título, texto e atalhos para as duas partes da página. -->
+  <header class="capa capa-ceu">
+    <div class="container capa-conteudo">
+      <h1 class="capa-titulo">Mural dos Fãs</h1>
+      <p class="capa-texto">
+        Deixe um recado para o Tune Squad e conte qual é o seu Looney Tune favorito. Os recados mais
+        novos aparecem primeiro.
+      </p>
+      <ul class="subnav capa-atalhos">
+        <li><a href="#escrever">Escrever um recado</a></li>
+        <li><a href="#recados">Ler os recados</a></li>
+        <li><a href="#fotos">Coisas Legais para Ver</a></li>
+      </ul>
+    </div>
+  </header>
+{% endblock %}
+
+{% block conteudo %}
+    <section class="secao">
+      <div class="container">
+        <h2 class="titulo-secao titulo-animado">Recados dos Fãs</h2>
+
+        <div class="row g-4">
+          <div id="escrever" class="col-12 col-lg-5 align-self-lg-start">
+            <div class="card card-sj">
+              <div class="card-body p-4">
+                <h2 class="card-title">Escreva o seu recado</h2>
+                <form method="post" class="form-sj" novalidate>
+                  {{ form.hidden_tag() }}
+                  {{ m.campo(form.nome, maxlength=40, autocomplete="nickname") }}
+                  {{ m.campo(form.personagem) }}
+                  {{ m.campo(form.mensagem, rows=4, maxlength=500) }}
+                  <button type="submit" class="btn btn-sj">Publicar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="recados" class="col-12 col-lg-7">
+            {% for recado in recados.items %}
+            {% include "mural/_recado.html" %}
+            {% else %}
+            <div class="card card-sj">
+              <div class="card-body text-center">
+                <p class="mb-0">Ainda não há recados. Escreva o primeiro!</p>
+              </div>
+            </div>
+            {% endfor %}
+
+            {% if recados.pages > 1 %}
+            <nav aria-label="Páginas do mural">
+              <ul class="subnav">
+                {% if recados.has_prev %}
+                <li><a href="{{ url_for('mural.index', pagina=recados.prev_num) }}">&larr; Mais novos</a></li>
+                {% endif %}
+                <li><span class="pagina-atual">Página {{ recados.page }} de {{ recados.pages }}</span></li>
+                {% if recados.has_next %}
+                <li><a href="{{ url_for('mural.index', pagina=recados.next_num) }}">Mais antigos &rarr;</a></li>
+                {% endif %}
+              </ul>
+            </nav>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COISAS LEGAIS PARA VER ====================
+         Álbum de polaroides (lista FOTOS_ALBUM, app/mural/dados.py): a legenda repete o alt;
+         a inclinação vem do CSS (css/mural.css) -->
+    <section id="fotos" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao titulo-animado">Coisas Legais para Ver</h2>
+        <p class="intro">
+          Confira estas fotos legais de <b>Space Jam</b>. Clique para ampliar. <i>Fotos de Bruce Talamon.</i>
+        </p>
+
+        <div class="album">
+          {% for legenda in fotos_album %}
+          {% set arquivo = 'img/jogos/fotos/ns' ~ loop.index ~ '.jpg' %}
+          <figure class="polaroide">
+            <a href="{{ url_for('static', filename=arquivo) }}" data-lightbox><img src="{{ url_for('static', filename=arquivo) }}" alt="{{ legenda }}" loading="lazy"></a>
+            <figcaption>{{ legenda }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock %}
+
+{% block modais %}
+  {% include "componentes/lightbox.html" %}
+{% endblock %}

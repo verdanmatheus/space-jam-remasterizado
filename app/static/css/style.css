@@ -582,13 +582,6 @@ img {
   margin-top: 0;
 }
 
-/* Frase de abertura de um texto ("Ehhh, o que é que há, velhinho?") */
-.frase-destaque {
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-subtitulo);
-  color: var(--cor-destaque);
-}
-
 /* Foto ao lado do texto (fotos em pé: classe "retrato"). No celular fica
    centralizada, sem texto ao lado. */
 .img-texto {
@@ -788,40 +781,9 @@ img {
   font-style: italic;
 }
 
-/* Citações */
-.citacao {
-  border-left: 4px solid var(--cor-destaque);
-  padding-left: 1rem;
-  font-style: italic;
-}
-
 /* Última linha de um texto em abas: sem espaço sobrando embaixo */
 .caixa-texto .tab-pane > :last-child {
   margin-bottom: 0;
-}
-
-/* "Ver a equipe completa" (Filme): <details> que abre e fecha a tabela.
-   O <summary> vira uma pílula clicável. */
-.equipe {
-  max-width: var(--largura-leitura);
-  margin: 1.5rem auto 0;
-}
-
-.equipe summary {
-  width: fit-content;
-  margin: 0 auto 1rem;
-  padding: 0.35rem 1.1rem;
-  border: 1px solid var(--cor-borda);
-  border-radius: 99px;
-  background: var(--cor-card);
-  color: var(--cor-destaque);
-  font-family: var(--fonte-titulo);
-  cursor: pointer;
-}
-
-.equipe summary:hover,
-.equipe summary:focus-visible {
-  border-color: var(--cor-destaque);
 }
 
 /* Tabelas com as cores do tema */

@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% import "componentes/macros.html" as m %}
 
 {% block titulo %}Jam Central | Space Jam{% endblock %}
 {% block descricao %}Jam Central: notas de produção, cineastas, trailer e fotos de Space Jam (1996).{% endblock %}
 {% block tema %}tema-jamcentral{% endblock %}
+{% block estilos %}<link href="{{ url_for('static', filename='css/filme.css') }}" rel="stylesheet">{% endblock %}
 
 {% block capa %}
   <!-- ==================== CAPA ====================
@@ -231,9 +233,9 @@
 
         <!-- Destaques: produtor e diretor -->
         <div class="row g-4 mb-4">
-          <div class="col-12 col-md-6">
-            <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/filme/cineastas/reitman.jpg') }}" class="card-imagem" alt="Ivan Reitman no set" width="219" height="144">
+          <div class="col-12 col-lg-6">
+            <article class="card card-sj ficha ficha-larga">
+              <img src="{{ url_for('static', filename='img/filme/cineastas/reitman.jpg') }}" class="ficha-foto" alt="Ivan Reitman no set" width="219" height="144">
               <div class="card-body">
                 <h3 class="card-title h4">Ivan Reitman</h3>
                 <p class="card-subtitle mb-2">Produtor</p>
@@ -244,11 +246,11 @@
                   antiga Tchecoslováquia e fugiu com a família para o Canadá aos 4 anos.
                 </p>
               </div>
-            </div>
+            </article>
           </div>
-          <div class="col-12 col-md-6">
-            <div class="card card-sj">
-              <img src="{{ url_for('static', filename='img/filme/cineastas/pytka.jpg') }}" class="card-imagem" alt="Joe Pytka com Michael Jordan" width="215" height="144">
+          <div class="col-12 col-lg-6">
+            <article class="card card-sj ficha ficha-larga">
+              <img src="{{ url_for('static', filename='img/filme/cineastas/pytka.jpg') }}" class="ficha-foto" alt="Joe Pytka com Michael Jordan" width="215" height="144">
               <div class="card-body">
                 <h3 class="card-title h4">Joe Pytka</h3>
                 <p class="card-subtitle mb-2">Diretor</p>
@@ -258,7 +260,7 @@
                   <b>Space Jam</b> foi apenas o seu segundo longa-metragem.
                 </p>
               </div>
-            </div>
+            </article>
           </div>
         </div>
 
@@ -276,21 +278,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Joe Medjuck</td><td>Produtor</td><td>Parceiro de longa data de Reitman; produziu <i>Beethoven</i> e <i>Beethoven 2</i></td></tr>
-                  <tr><td>Daniel Goldberg</td><td>Produtor</td><td>Roteirista de <i>Almôndegas</i> e <i>Recrutas da Pesada</i></td></tr>
-                  <tr><td>David Falk</td><td>Produtor executivo</td><td>Advogado e empresário de Michael Jordan</td></tr>
-                  <tr><td>Ken Ross</td><td>Produtor executivo</td><td>Criou a série de vídeos campeões de venda de Michael Jordan</td></tr>
-                  <tr><td>Geoffrey Kirkland</td><td>Design de produção</td><td>Indicado ao Oscar por <i>Os Eleitos</i></td></tr>
-                  <tr><td>Michael Chapman</td><td>Diretor de fotografia</td><td>Indicado ao Oscar por <i>Touro Indomável</i> e <i>O Fugitivo</i></td></tr>
-                  <tr><td>Sheldon Kahn</td><td>Montador e coprodutor</td><td>Indicado ao Oscar por <i>Um Estranho no Ninho</i> e <i>Entre Dois Amores</i></td></tr>
-                  <tr><td>Gordon Webb</td><td>Coprodutor</td><td>Trabalhou em <i>Dave</i>, <i>Irmãos Gêmeos</i> e <i>Os Caça-Fantasmas II</i></td></tr>
-                  <tr><td>Curtis Polk</td><td>Coprodutor</td><td>Negociou quatro dos cinco maiores contratos da NBA até 1996</td></tr>
-                  <tr><td>James Newton Howard</td><td>Música</td><td>Indicado ao Oscar por <i>O Príncipe das Marés</i> e <i>O Fugitivo</i></td></tr>
-                  <tr><td>Bruce Smith</td><td>Codiretor de animação</td><td>Animador de <i>Uma Cilada para Roger Rabbit</i></td></tr>
-                  <tr><td>Tony Cervone</td><td>Codiretor de animação</td><td>Animador de <i>Tiny Toon Adventures</i> e <i>Animaniacs</i></td></tr>
-                  <tr><td>Ron Tippe</td><td>Produtor de animação</td><td>Produziu o curta do Mickey <i>Runaway Brain</i>, indicado ao Oscar</td></tr>
-                  <tr><td>Bill Perkins</td><td>Diretor de arte da animação</td><td>Diretor de arte de <i>Aladdin</i></td></tr>
-                  <tr><td>Ed Jones</td><td>Efeitos visuais</td><td>Ganhou o Oscar por <i>Uma Cilada para Roger Rabbit</i>; fundou a Cinesite</td></tr>
+                  {% for nome, funcao, conhecido in equipe %}
+                  <tr><td>{{ nome }}</td><td>{{ funcao }}</td><td>{{ conhecido | safe }}</td></tr>
+                  {% endfor %}
                 </tbody>
               </table>
             </div>
@@ -334,124 +324,23 @@
         </p>
 
         <ul class="nav nav-pills nav-pills-sj" role="tablist">
+          {% for id, titulo, itens in fotos %}
           <li class="nav-item" role="presentation">
-            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#fotos-liveanim" type="button" role="tab">Gente + Desenho</button>
+            <button class="nav-link{% if loop.first %} active{% endif %}" data-bs-toggle="pill" data-bs-target="#fotos-{{ id }}" type="button" role="tab">{{ titulo }}</button>
           </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fotos-nba" type="button" role="tab">Jogadores da NBA</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fotos-tuneland" type="button" role="tab">Terra dos Looney Tunes</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fotos-tunesquad" type="button" role="tab">Tune Squad</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fotos-monstars" type="button" role="tab">Os Vilões</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#fotos-green" type="button" role="tab">Tela Verde</button>
-          </li>
+          {% endfor %}
         </ul>
 
         <div class="tab-content">
-
-          <!-- Live-action + animação -->
-          <div class="tab-pane fade show active" id="fotos-liveanim" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim1.jpg') }}" alt="Pernalonga e Michael dividem uma garrafa d'água." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim2.jpg') }}" alt="Pernalonga e Patolino andam escondidos pela casa de Michael Jordan." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim3.jpg') }}" alt="O Tune Squad avalia os adversários." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim4.jpg') }}" alt="Michael Jordan se recupera de uma pancada na cabeça, com um toque de animação clássica." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim5.jpg') }}" alt="Michael Jordan assiste, sem saída, a um discurso do Pernalonga." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim6.jpg') }}" alt="Pernalonga dá uma mãozinha aos filhos de Michael Jordan." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim7.jpg') }}" alt="Michael e o resto do Tune Squad encaram os adversários." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim8.jpg') }}" alt="Patolino faz um check-up rápido em Michael." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/liveanim9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/liveanim9.jpg') }}" alt="A filha de Michael Jordan é acordada por intrusos animados." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan6.jpg') }}" alt="Jordan corre pela quadra enquanto personagens animados e a torcida assistem ao jogo." loading="lazy"></a></div>
+          {% for id, titulo, itens in fotos %}
+          <div class="tab-pane fade{% if loop.first %} show active{% endif %}" id="fotos-{{ id }}" role="tabpanel">
+            <div class="row g-3 justify-content-center">
+              {% for arquivo, legenda in itens %}
+              <div class="col-6 col-md-4 col-lg-3">{{ m.foto('img/filme/fotos/' ~ arquivo, legenda) }}</div>
+              {% endfor %}
             </div>
           </div>
-
-          <!-- Jogadores da NBA -->
-          <div class="tab-pane fade" id="fotos-nba" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba1.jpg') }}" alt="Os jogadores da NBA de Space Jam (da esquerda para a direita): Shawn Bradley, Charles Barkley, Patrick Ewing, Muggsy Bogues e Larry Johnson." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba2.jpg') }}" alt="Charles Barkley perde para umas crianças num jogo de rua." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba3.jpg') }}" alt="Os jogadores no hospital (da esquerda para a direita): Patrick Ewing, Larry Johnson, Shawn Bradley e Muggsy Bogues." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba4.jpg') }}" alt="Charles Barkley reza." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba5.jpg') }}" alt="Os jogadores da NBA de Space Jam: Larry Johnson, Patrick Ewing, Michael Jordan, Shawn Bradley, Charles Barkley e Muggsy Bogues (embaixo)." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba6.jpg') }}" alt="Larry Bird dá a tacada inicial enquanto Michael Jordan, Bill Murray e Wayne Knight (como Stan) observam." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba7.jpg') }}" alt="Uma médium conduz uma sessão espírita com Patrick Ewing, Shawn Bradley, Muggsy Bogues e Larry Johnson." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba8.jpg') }}" alt="Jordan e Stan (Wayne Knight) se juntam a Charles Barkley, Patrick Ewing, Shawn Bradley, Muggsy Bogues e Larry Johnson." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/nba9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/nba9.jpg') }}" alt="Larry Bird (à esquerda) e Bill Murray assistem a um jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan5.jpg') }}" alt="Michael Jordan parte para o arremesso." loading="lazy"></a></div>
-            </div>
-          </div>
-
-          <!-- Terra dos Looney Tunes -->
-          <div class="tab-pane fade" id="fotos-tuneland" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland1.jpg') }}" alt="Pernalonga encolhido na sua cela." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland2.jpg') }}" alt="Patolino sai da banheira direto para o palco." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland3.jpg') }}" alt="Dr. Patolino tira todo mundo do caminho." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland4.jpg') }}" alt="Taz atrapalha a entrega do correio." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland5.jpg') }}" alt="Eufrazino enfrenta um Nerdluck." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland6.jpg') }}" alt="Pernalonga explica o seu ponto de vista." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland7.jpg') }}" alt="Os Looney Tunes mostram o placar." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland8.jpg') }}" alt="Pernalonga fala dentro de um ouvido." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tuneland9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tuneland9.jpg') }}" alt="Dr. Patolino dá o seu selo de aprovação." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan2.jpg') }}" alt="Jordan ganha uma lambida do seu cachorro." loading="lazy"></a></div>
-            </div>
-          </div>
-
-          <!-- Tune Squad -->
-          <div class="tab-pane fade" id="fotos-tunesquad" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad1.jpg') }}" alt="O Tune Squad e o seu jogador-técnico, Michael Jordan, se preparam para o jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad2.jpg') }}" alt="Gaguinho fica bravo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad3.jpg') }}" alt="Taz perde a compostura." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad4.jpg') }}" alt="Patolino mostra que está com medo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad5.jpg') }}" alt="Marvin, o Marciano, é o juiz do jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad6.jpg') }}" alt="Sniffles é esmagado." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad7.jpg') }}" alt="Eufrazino e Hortelino fazem mira." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad8.jpg') }}" alt="Lola Bunny torce pelo time." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/tunesquad9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/tunesquad9.jpg') }}" alt="Piu-Piu morde a orelha do adversário Zilch." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan3.jpg') }}" alt="Michael Jordan dá uma mãozinha na quadra." loading="lazy"></a></div>
-            </div>
-          </div>
-
-          <!-- Os vilões -->
-          <div class="tab-pane fade" id="fotos-monstars" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar1.jpg') }}" alt="Void, o Monstar, se aquece para o jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar2.jpg') }}" alt="Zilch, o Monstar, leva um tomate merecido." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar3.jpg') }}" alt="Void, Zilch e Null se juntam contra o Piu-Piu. Não se preocupe, tudo acaba bem." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar4.jpg') }}" alt="Void, o Nerdluck, no palco." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar5.jpg') }}" alt="Zilch, o Monstar, num momento tenso." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar6.jpg') }}" alt="Null, o Monstar, se prepara para o jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar7.jpg') }}" alt="Swackhammer, o chefe dos Monstars, dá uma bronca antes do jogo." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar8.jpg') }}" alt="Os Monstars (da esquerda para a direita): Null, Void, Bupkus e Zilch." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/monstar9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/monstar9.jpg') }}" alt="Bupkus sorri para a câmera." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan1.jpg') }}" alt="Michael Jordan no banco de reservas do beisebol." loading="lazy"></a></div>
-            </div>
-          </div>
-
-          <!-- Tela verde -->
-          <div class="tab-pane fade" id="fotos-green" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green1.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green1.jpg') }}" alt="Jordan dribla pela quadra de tela verde." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green2.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green2.jpg') }}" alt="Jordan parte para a cesta numa cena de tela verde." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green3.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green3.jpg') }}" alt="Jordan, com uniforme de beisebol, tira o boné." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green4.jpg') }}" alt="Jordan joga contra homens vestidos de verde, que serão apagados na pós-produção e trocados por personagens animados." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green5.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green5.jpg') }}" alt="Wayne Knight (Stan) e Michael Jordan diante da tela verde." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green6.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green6.jpg') }}" alt="Jordan gravando cenas de tela verde." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green7.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green7.jpg') }}" alt="Jordan joga contra homenzinhos verdes, que depois foram apagados e trocados por personagens animados." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green8.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green8.jpg') }}" alt="Jordan reage a um personagem animado que não está ali de verdade." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/green9.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/green9.jpg') }}" alt="Jordan sorri para um close diante da tela verde." loading="lazy"></a></div>
-              <div class="col-6 col-md-4 col-lg-3"><a href="{{ url_for('static', filename='img/filme/fotos/jordan4.jpg') }}" class="foto" data-lightbox><img src="{{ url_for('static', filename='img/filme/fotos/jordan4.jpg') }}" alt="Michael Jordan e o seu carro." loading="lazy"></a></div>
-            </div>
-          </div>
-
+          {% endfor %}
         </div>
       </div>
     </section>

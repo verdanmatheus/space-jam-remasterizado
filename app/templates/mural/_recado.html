@@ -1,0 +1,12 @@
+{# Um recado do mural (variável "recado"). O favorito leva à ficha do personagem no Elenco.
+   A mensagem é texto do visitante: o Jinja escapa o HTML. Nunca usar |safe aqui. #}
+<article class="card card-sj recado mb-3">
+  <div class="card-body">
+    <header class="recado-topo">
+      <h3 class="recado-nome">{{ recado.nome }}</h3>
+      <p class="recado-favorito">Favorito: <a href="{{ url_for('elenco.index', _anchor=recado.personagem.slug) }}">{{ recado.personagem.nome }}</a></p>
+    </header>
+    <p class="recado-texto">{{ recado.mensagem }}</p>
+    <p class="recado-data">{{ recado.criado_em | data_hora }}</p>
+  </div>
+</article>

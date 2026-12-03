@@ -1,0 +1,42 @@
+/* ==========================================================================
+   O FILME: notas de produção, citações e a equipe completa
+   Carregado só na página do Filme.
+   ========================================================================== */
+
+/* Frase de abertura de um texto ("Ehhh, o que é que há, velhinho?") */
+.frase-destaque {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-subtitulo);
+  color: var(--cor-destaque);
+}
+
+/* Citações */
+.citacao {
+  border-left: 4px solid var(--cor-destaque);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+/* "Ver a equipe completa" (Filme): <details> que abre e fecha a tabela.
+   O <summary> vira uma pílula clicável. */
+.equipe {
+  max-width: var(--largura-leitura);
+  margin: 1.5rem auto 0;
+}
+
+.equipe summary {
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 99px;
+  background: var(--cor-card);
+  color: var(--cor-destaque);
+  font-family: var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.equipe summary:hover,
+.equipe summary:focus-visible {
+  border-color: var(--cor-destaque);
+}
