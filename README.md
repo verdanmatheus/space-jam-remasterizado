@@ -2,37 +2,28 @@
 
 Aplicação web em **Flask** feita como trabalho em grupo de Introdução ao Desenvolvimento Web (Trabalho 2). Ela transforma o site do Trabalho 1, uma versão remasterizada do site oficial do filme *Space Jam* ([spacejam.com/1996](https://www.spacejam.com/1996/)), numa aplicação com banco de dados: o visitante joga o quiz valendo ranking, vota na música favorita da trilha sonora e deixa recados no Mural dos Fãs.
 
-- **Aplicação em execução:** _[colar o link do PythonAnywhere]_
-- **Código:** _[colar o link do GitHub]_
+- **Aplicação em execução:** https://matheusverdan.pythonanywhere.com
+- **Código:** https://github.com/verdanmatheus/space-jam-remasterizado
 
 ## 1. Grupo
 
-**Nome do grupo:** _[preencher]_
+**Nome do grupo:** Grupo Space Jam
 
 | | Integrante | Parte do trabalho | Models | Forms | Rotas |
 |---|---|---|---|---|---|
-| P1 | _[nome]_ | Base do app, layout, menu, log, 404/500 e publicação no PythonAnywhere | `Personagem` (só a tabela) | | `/` |
-| P2 | _[nome]_ | Elenco: fichas dos Looney Tunes (do banco), com quantos fãs escolheram cada um | | | `/elenco` |
-| P3 | _[nome]_ | Jogos: quiz com ranking e Match the Monstars | `Pergunta`, `Alternativa`, `ResultadoQuiz` | `QuizForm` | `/jogos`, `/jogos/quiz`, `/jogos/quiz/resultado/<id>`, `/jogos/ranking` |
-| P4 | _[nome]_ | Trilha Sonora (votação) e Bastidores | `Musica`, `Voto` | `VotoForm` | `/trilha`, `/trilha/votar`, `/bastidores` |
-| P5 | _[nome]_ | Mural dos Fãs, página do Filme e README | `Recado` | `RecadoForm` | `/mural`, `/filme` |
+| P1 | Matheus Verdan | Base do app, layout, menu, log, 404/500 e publicação no PythonAnywhere | `Personagem` (só a tabela) | | `/` |
+| P2 | Natalia Lamas | Elenco: fichas dos Looney Tunes (do banco), com quantos fãs escolheram cada um | | | `/elenco` |
+| P3 | Bernardo Tomaz | Jogos: quiz com ranking e Match the Monstars | `Pergunta`, `Alternativa`, `ResultadoQuiz` | `QuizForm` | `/jogos`, `/jogos/quiz`, `/jogos/quiz/resultado/<id>`, `/jogos/ranking` |
+| P4 | Mauricio Baptista | Trilha Sonora (votação) e Bastidores | `Musica`, `Voto` | `VotoForm` | `/trilha`, `/trilha/votar`, `/bastidores` |
+| P5 | Daniel Marques da Cunha Nery | Mural dos Fãs, página do Filme e README | `Recado` | `RecadoForm` | `/mural`, `/filme` |
 
-O model `Personagem` foi criado na base (P1) porque duas áreas dependem dele: o Elenco (P2) guarda os dados e as páginas, e o Mural (P5) aponta para ele.
+## 2. Tecnologias e funcionalidades
 
-Cada pessoa escreveu, na seção 4, o guia do usuário da sua parte.
-
-## 2. O que a aplicação tem
-
-| Requisito do enunciado | No projeto |
-|---|---|
-| Flask e Jinja2 | `base.html` com blocos, `include`, macros, laços e filtros |
-| Flask-WTF | 3 formulários, com validação e proteção CSRF |
-| SQLAlchemy | 7 models e 3 relações de um para muitos |
-| python-dotenv | `.env` com a chave secreta, o banco e o nível do log |
-| 5 rotas, no mínimo | 11 rotas, mais as páginas de erro 404 e 500 |
-| 3 models, no mínimo | 7 models |
-| 2 forms, no mínimo | 3 forms |
-| Log para debug | `logs/spacejam.log` |
+- **Flask e Jinja2:** `base.html` com blocos, `include`, macros, laços e filtros.
+- **Flask-WTF:** 3 formulários com validação no servidor e proteção CSRF.
+- **SQLAlchemy:** 7 models e 3 relações de um-para-muitos em SQLite.
+- **python-dotenv:** `.env` com chave secreta, URL do banco e nível de log.
+- **Log para debug:** registro rotativo em `logs/spacejam.log`.
 
 ### Rotas
 
@@ -155,25 +146,24 @@ O log vai para `logs/spacejam.log` (e para o terminal), com data, nível, módul
 
 **Menu e rodapé.** O menu do topo tem um drop-down para cada área e leva direto às seções. No celular ele vira o botão "hambúrguer". O rodapé tem o mapa do site.
 
-**Início (P1).** Clique num planeta para explorar uma área. Os cards de "Comece por aqui" levam ao trailer, ao quiz, ao Match the Monstars, à votação, ao Mural e às fotos. _[P1: complementar]_
+**Início.** Clique num planeta para explorar uma área. Os cards de "Comece por aqui" levam ao trailer, ao quiz, ao Match the Monstars, à votação, ao Mural e às fotos.
 
-**O Filme (P5).** Leia as notas de produção, trocando de aba. Veja os cineastas e a equipe completa (botão "Ver a equipe completa"), assista ao trailer e clique numa das 60 fotos para ampliar. _[P5: complementar]_
+**O Filme.** Leia as notas de produção, trocando de aba. Veja os cineastas e a equipe completa (botão "Ver a equipe completa"), assista ao trailer e clique numa das 60 fotos para ampliar.
 
-**Elenco (P2).** Cada Looney Tune tem uma ficha com a biografia inteira e quantos fãs o escolheram como favorito no Mural. Mais abaixo estão os jogadores da NBA, os atores e os vilões. _[P2: complementar]_
+**Elenco.** Cada Looney Tune tem uma ficha com a biografia inteira e quantos fãs o escolheram como favorito no Mural. Mais abaixo estão os jogadores da NBA, os atores e os vilões.
 
-**Bastidores (P4).** Escolha um Nerdluck para ver os esboços, uma sequência da animação (os passos aparecem numerados) e clique em qualquer imagem para ampliar. As imagens do set buscam vídeos no YouTube. _[P4: complementar]_
+**Bastidores.** Escolha um Nerdluck para ver os esboços, uma sequência da animação (os passos aparecem numerados) e clique em qualquer imagem para ampliar. As imagens do set buscam vídeos no YouTube.
 
-**Trilha Sonora (P4).** A tabela mostra as 13 músicas. Em "Vote na Sua Música Favorita", escolha uma música e clique em "Votar": o placar mostra os votos e a porcentagem de cada uma. Cada visitante vota uma vez. Nas "Frases do Filme", clique no botão ▶ para ouvir e clique de novo para parar. _[P4: complementar]_
+**Trilha Sonora.** A tabela mostra as 13 músicas. Em "Vote na Sua Música Favorita", escolha uma música e clique em "Votar": o placar mostra os votos e a porcentagem de cada uma. Cada visitante vota uma vez. Nas "Frases do Filme", clique no botão ▶ para ouvir e clique de novo para parar.
 
-**Jogos (P3).**
+**Jogos.**
 - *Quiz:* clique em "Jogar o quiz", escreva o seu nome, responda às 6 perguntas e clique em "Ver o resultado". A página seguinte mostra quantas você acertou e a correção de cada pergunta. Se algum campo ficar em branco, o formulário avisa o que falta.
 - *Ranking:* mostra os 10 melhores. Em caso de empate, vence quem jogou primeiro.
 - *Match the Monstars:* descubra em qual Monstar cada Nerdluck se transforma. Acertou, aparece a animação.
 - *Livro de colorir:* escolha a semana, clique em "Imprimir" no desenho.
 
-_[P3: complementar]_
 
-**Mural dos Fãs (P5).** Escreva o nome, escolha o seu Looney Tune favorito, digite o recado (até 500 letras) e clique em "Publicar". O recado aparece no alto da lista. Os recados ficam 10 por página. No fim da página está o álbum "Coisas Legais para Ver": clique numa foto para ampliar. _[P5: complementar]_
+**Mural dos Fãs.** Escreva o nome, escolha o seu Looney Tune favorito, digite o recado (até 500 letras) e clique em "Publicar". O recado aparece no alto da lista. Os recados ficam 10 por página. No fim da página está o álbum "Coisas Legais para Ver": clique numa foto para ampliar.
 
 ## 5. Como executar no seu computador
 
@@ -199,27 +189,6 @@ flask --app wsgi run --debug
 
 Abra http://127.0.0.1:5000. O comando `popular` pode ser repetido quantas vezes for preciso: atualiza o conteúdo fixo e nunca apaga resultados, votos ou recados. Se o Mural, o Ranking ou o placar da Trilha estiverem vazios, ele grava alguns exemplos, para as páginas não abrirem zeradas (os exemplos só entram em tabela vazia). Se você mudar a estrutura de um model, apague `instance/spacejam.db` e rode os dois comandos de novo.
 
-## 6. Publicar no PythonAnywhere
-
-1. Num console Bash: `git clone <link do GitHub>` e `cd space-jam-remasterizado`.
-2. Crie o ambiente virtual e instale: `mkvirtualenv spacejam --python=python3.11` (use uma versão que a conta ofereça) e `pip install -r requirements.txt`.
-3. Crie o `.env` no servidor (`nano .env`) com uma `SECRET_KEY` nova, `DATABASE_URL=sqlite:///spacejam.db` e `LOG_LEVEL=INFO`.
-4. Com o ambiente ativo, na pasta do projeto: `flask --app wsgi criar-banco` e `flask --app wsgi popular`.
-5. Na aba **Web**: *Add a new web app*, *Manual configuration*, a mesma versão do Python.
-6. Em *Virtualenv*, o caminho do ambiente (`/home/<usuário>/.virtualenvs/spacejam`).
-7. Em *Static files*: URL `/static/` e diretório `/home/<usuário>/space-jam-remasterizado/app/static`.
-8. No arquivo WSGI (link na aba Web), troque o conteúdo por:
-   ```python
-   import sys
-
-   caminho = "/home/<usuário>/space-jam-remasterizado"
-   if caminho not in sys.path:
-       sys.path.insert(0, caminho)
-
-   from wsgi import app as application
-   ```
-9. Clique em **Reload**. Para atualizar depois: `git pull` no console e **Reload**.
-
-## 7. Direitos autorais
+## 6. Direitos autorais
 
 SPACE JAM, personagens, nomes, imagens, sons e elementos relacionados são marcas registradas da Warner Bros. © 1996. Trabalho acadêmico, sem fins comerciais.
