@@ -375,42 +375,85 @@
   white-space: nowrap;
 }
 
-/* Dicas de basquete: o número num círculo e, na tela larga, duas colunas (lidas de cima
-   para baixo, como uma lista) */
-.lista-dicas {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: dica;
+/* Dicas de basquete: carrossel com setas laterais e suporte a toque */
+.dicas-carrossel {
+  padding: 0.25rem 0;
 }
 
-@media (min-width: 992px) {
-  .lista-dicas {
-    columns: 2;
-    column-gap: 2.5rem;
-  }
-}
-
-.lista-dicas li {
+.dica-card {
   display: flex;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-  break-inside: avoid;
-  counter-increment: dica;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 155px;
+  padding: 1rem 3.25rem;
+  text-align: center;
 }
 
-.lista-dicas li::before {
-  content: counter(dica);
+.dica-numero {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin-bottom: 0.85rem;
   border-radius: 50%;
   background: var(--cor-destaque);
   color: #2a1200;
   font-family: var(--fonte-titulo);
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dica-texto {
+  max-width: 52ch;
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.dica-contador {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+  opacity: 0.7;
+}
+
+.dica-seta {
+  width: 2.5rem;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.dica-seta:hover,
+.dica-seta:focus-visible {
+  opacity: 1;
+}
+
+.dicas-indicadores {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+}
+
+.dicas-indicadores [data-bs-target] {
+  width: 0.6rem;
+  height: 0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  opacity: 1;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.dicas-indicadores [data-bs-target].active {
+  background: var(--cor-destaque);
+  transform: scale(1.25);
+}
+
+.dica-credito {
+  font-size: var(--texto-etiqueta);
+  opacity: 0.75;
 }
 
 /* Ranking: a posição num círculo; os três primeiros em ouro, prata e bronze */

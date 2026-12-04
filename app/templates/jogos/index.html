@@ -106,15 +106,36 @@
           não. De qualquer jeito, vale a pena treinar.
         </p>
 
-        <div class="caixa-texto">
-          <ol class="lista-dicas">
-            {% for dica in dicas %}
-            <li>{{ dica }}</li>
-            {% endfor %}
-          </ol>
-          <p class="small mb-0">
-            <i>Dicas de Jesse R. Williams, técnico e líder comunitário ligado à National Pro-Am City Leagues
-            Association, uma das maiores ligas de basquete de rua dos Estados Unidos.</i>
+        <div class="caixa-texto conteudo-estreito">
+          <div id="carrossel-dicas" class="carousel slide dicas-carrossel" data-bs-ride="false" data-bs-touch="true">
+            <div class="carousel-inner">
+              {% for dica in dicas %}
+              <div class="carousel-item{% if loop.first %} active{% endif %}">
+                <div class="dica-card">
+                  <span class="dica-numero" aria-hidden="true">{{ loop.index }}</span>
+                  <p class="dica-texto">{{ dica }}</p>
+                  <p class="dica-contador">{{ loop.index }} / {{ dicas | length }}</p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <button class="carousel-control-prev dica-seta" type="button" data-bs-target="#carrossel-dicas" data-bs-slide="prev" aria-label="Dica anterior">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next dica-seta" type="button" data-bs-target="#carrossel-dicas" data-bs-slide="next" aria-label="Próxima dica">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+
+            <div class="carousel-indicators dicas-indicadores">
+              {% for dica in dicas %}
+              <button type="button" data-bs-target="#carrossel-dicas" data-bs-slide-to="{{ loop.index0 }}"{% if loop.first %} class="active" aria-current="true"{% endif %} aria-label="Ir para dica {{ loop.index }}"></button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <p class="dica-credito text-center mb-0 mt-3">
+            <i>Dicas de Jesse R. Williams (National Pro-Am City Leagues Association).</i>
           </p>
         </div>
       </div>

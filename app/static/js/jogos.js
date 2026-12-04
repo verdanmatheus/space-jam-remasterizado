@@ -75,6 +75,39 @@ function mostrarRodada() {
   match.nerdluck.classList.add('entrando');
 }
 
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function tocarNotas(notas) {
+  if (!AudioCtx) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    let inicio = audioCtx.currentTime;
+    notas.forEach(function ([freq, duracao, tipo]) {
+      const osc = audioCtx.createOscillator();
+      const ganho = audioCtx.createGain();
+      osc.type = tipo || 'sine';
+      osc.frequency.setValueAtTime(freq, inicio);
+      ganho.gain.setValueAtTime(0.12, inicio);
+      ganho.gain.exponentialRampToValueAtTime(0.001, inicio + duracao);
+      osc.connect(ganho);
+      ganho.connect(audioCtx.destination);
+      osc.start(inicio);
+      osc.stop(inicio + duracao);
+      inicio += duracao * 0.85;
+    });
+  } catch (e) {
+    // Ignora se o navegador bloquear áudio automático
+  }
+}
+
+function tocarSom(tipo) {
+  if (tipo === 'acerto') tocarNotas([[523.25, 0.11, 'triangle'], [659.25, 0.18, 'triangle']]);
+  else if (tipo === 'vitoria') tocarNotas([[523.25, 0.1, 'triangle'], [659.25, 0.1, 'triangle'], [783.99, 0.25, 'triangle']]);
+  else if (tipo === 'erro') tocarNotas([[220, 0.12, 'sawtooth'], [165, 0.18, 'sawtooth']]);
+}
+
 function escolherMonstar(botaoEscolhido) {
   // Depois de acertar, ou num Monstar que já errou nesta rodada, o clique não faz nada
   if (match.resolvida || botaoEscolhido.getAttribute('aria-disabled') === 'true') {
@@ -90,6 +123,7 @@ function escolherMonstar(botaoEscolhido) {
     match.opcoes.classList.add('d-none');
 
     const ultima = match.atual === RODADAS.length - 1;
+    tocarSom(ultima ? 'vitoria' : 'acerto');
     match.feedback.innerHTML =
       '<img src="' + PASTA_MATCH + 'g-right.png" alt="Certo!" width="158" height="44"><br>' +
       '<img src="' + PASTA_MATCH + rodada.animacao + '" alt="Animação do Nerdluck virando o Monstar ' +
@@ -103,6 +137,7 @@ function escolherMonstar(botaoEscolhido) {
     match.proximo.focus();
   } else {
     // aria-disabled (e não disabled) para o botão continuar na ordem do teclado
+    tocarSom('erro');
     botaoEscolhido.classList.add('errou');
     botaoEscolhido.setAttribute('aria-disabled', 'true');
     match.feedback.innerHTML =
